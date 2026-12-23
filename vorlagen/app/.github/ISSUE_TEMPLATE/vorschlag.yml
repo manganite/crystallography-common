@@ -1,6 +1,6 @@
 name: Vorschlag
 description: Eine Idee für App, Skript oder Quiz.
-labels: [idee]
+labels: [idea]
 body:
   - type: textarea
     id: idee
