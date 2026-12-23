@@ -48,7 +48,7 @@ Wie die Apps aussehen und sich verhalten sollen, steht im **[Leitfaden](LEITFADE
 | `fragenliste/` | `extract.mjs`, `vorlage.html` | Gemeinsame Fragenliste aller Apps (Artifact in claude.ai): Fragen aus `tools/quiz-quelle.mjs` jeder App, Prüfung der Entwürfe, Rückmeldungen. Wird nicht in die Apps kopiert. |
 | (oberste Ebene) | `kristallographie.code-workspace` | VS-Code-Arbeitsbereich mit allen Repositories der Familie |
 
-Nicht hier: die Berechnungen (Gruppen, Gitter, Formen), die in den Rechenkern [symcrys](https://github.com/manganite/symcrys) gehören (bis zur Umstellung noch in den Apps), und in den Apps alles weitere Fachliche, die Abbildungen, die Grösse der Darstellung in den Tafeln (und eine abweichende Anordnung), Texte der Hilfen, Fragen und Kapitel.
+Nicht hier: die Berechnungen (Gruppen, Gitter, Formen), die in den Rechenkern [symcrys](https://github.com/manganite/symcrys-ts) gehören (bis zur Umstellung noch in den Apps), und in den Apps alles weitere Fachliche, die Abbildungen, die Grösse der Darstellung in den Tafeln (und eine abweichende Anordnung), Texte der Hilfen, Fragen und Kapitel.
 
 ## Einbinden in eine App
 
@@ -74,7 +74,7 @@ Das Werkzeug warnt, wenn der Stand kein Release-Tag ist oder ungespeicherte Änd
 
 ### Rechenkern symcrys
 
-Die Berechnungen (Gruppen, Aufstellungen, Symbole, Eigenschaften, Symmetrieelemente) liegen im eigenen Projekt [symcrys](https://github.com/manganite/symcrys), englisch und in TypeScript (#99). Eine App bindet es wie die gemeinsamen Dateien als **Kopie mit fester Version** ein:
+Die Berechnungen (Gruppen, Aufstellungen, Symbole, Eigenschaften, Symmetrieelemente) liegen im eigenen Projekt [symcrys](https://github.com/manganite/symcrys-ts), englisch und in TypeScript (#99). Eine App bindet es wie die gemeinsamen Dateien als **Kopie mit fester Version** ein:
 
 - `lib/kern/` mit den JavaScript-Dateien und Typen (`.js`, `.d.ts`) aus `dist/` eines Release von symcrys und dessen Lizenz (`LICENSE.txt`); wird mit der App veröffentlicht, die `.js` hält der Service Worker offline vor, die `.d.ts` braucht nur die Typprüfung
 - `lib/kern/MANIFEST.json` mit Version, Tag, Herkunft und einer Prüfsumme je Datei
