@@ -55,7 +55,7 @@ function symcrysAttrappe(version = '0.18.1', name = 'symcrys') {
   datei('LICENSE', 'MIT License');
   datei('dist/index.js', "globalThis.symcrysGeladen = 'browser';\nexport * from './symcrys.js';\n");
   datei('dist/node.js', "globalThis.symcrysGeladen = 'node';\nexport * from './symcrys.js';\n");
-  datei('dist/symcrys.js', `export const version = () => '${version}';\n//# sourceMappingURL=symcrys.js.map\n`);
+  datei('dist/symcrys.js', `export const version = () => '${version}';\n`);
   datei('dist/symcrys.js.map', '{}');
   datei('dist/symcrys.d.ts', 'export declare function version(): string;\n');
   datei('pkg/symcrys_wasm.js', 'export default 0;\n');

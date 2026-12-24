@@ -119,8 +119,9 @@ Die Regeln selbst stehen im Leitfaden; hier, warum.
   in birss-app stecken; die Darstellung bleibt in den Apps. Er ist leicht erweiterbar und so gebaut, dass er
   als eigenständige Bibliothek verbreitet werden kann. Er ist ein eigenes Projekt mit eigenem Repository,
   durchgehend auf Englisch (auch Bezeichner und Kommentare); für ihn gelten weder der Leitfaden noch diese
-  Datei. Er war zuerst in TypeScript geschrieben (heute manganite/symcrys-ts) und ist jetzt in Rust
-  (manganite/symcrys, ab v0.18.0 mit npm-Paket; Umstellung der Apps: #171). common und die
+  Datei. Er war zuerst in TypeScript geschrieben (heute manganite/symcrys-ts) und ist jetzt in Rust,
+  damit es eine Implementierung für Rust, Python und TypeScript gibt (manganite/symcrys#219; ab v0.18.0 in
+  manganite/symcrys; Umstellung der Apps: #171). common und die
   Apps bleiben ohne `.ts` und ohne Build-Schritt; sie binden das gebaute Paket ein (JavaScript und WebAssembly).
   birss-app baut künftig auf dem Kern auf, bleibt aber ein eigenes Projekt ausserhalb der Familie
   (festgehalten in deren `STATUS.md`). Die Apps stellen ihre Berechnungen schrittweise auf den Kern um; bis eine
@@ -130,15 +131,13 @@ Die Regeln selbst stehen im Leitfaden; hier, warum.
   und offline bleiben; Typprüfung über die `.d.ts`; englische Namen ohne Übersetzungsschicht; keine Abhängigkeit von
   symcrys zu common oder den Apps. Beim Umsetzen: Quelle ist nur das Paket aus dem Release (`symcrys-X.Y.Z.tgz`); der
   frühere Weg über einen Checkout entfiel, weil er die Rust-Werkzeuge zum Bauen bräuchte. Kopiert werden `dist/`
-  (`.js`, `.d.ts`) und `pkg/` (`.js`, `.wasm`) im selben Aufbau, weil `dist/` auf `../pkg/` verweist; keine Source-Maps
-  (sie verweisen auf Quellen, die nicht mitkommen; ihre Verweise am Dateiende entfernt `sync.mjs`, sonst meldeten
-  Browser und Editor fehlende Dateien); die Lizenz als `LICENSE.txt`, weil die Prüfung der Offline-Liste `.txt`
+  (`.js`, `.d.ts`) und `pkg/` (`.js`, `.wasm`) im selben Aufbau, weil `dist/` auf `../pkg/` verweist; die Lizenz als `LICENSE.txt`, weil die Prüfung der Offline-Liste `.txt`
   auslässt. Den Einstieg `lib/kern/index.js` schreibt das Werkzeug, weil die `exports` des Pakets bei relativem Import
   nicht gelten und der Standardeinstieg in Node scheitert (manganite/symcrys#410); er lädt in Node `dist/node.js`,
   sonst `dist/index.js`. Er hängt an Dateinamen, die symcrys nicht zusagt: Vor einer Übernahme prüft das Werkzeug,
   ob sie da sind, und die Tests der App laden den Kern. Das Manifest nennt die Prüfsumme des Pakets, weil ein Paket
   aus `main` gleich heisst wie das des Release (Review des PR #160). Der erste Ladevorgang einer App wächst damit von
-  rund 50–65 KB auf rund 1,3 MB (gzip); Thomas nimmt das an (24.12.2026; kleinerer Bau: manganite/symcrys#411).
+  unter 100 KB auf rund 1,3 MB (gzip); Thomas nimmt das an (24.12.2026; kleinerer Bau: manganite/symcrys#411).
   Umrechnungen zwischen dem kartesischen Rahmen von symcrys und dem einer App (z. B. stereography, hexagonal b ∥ y)
   gelten als Darstellung und bleiben in der App; die Entscheidung steht in deren `CLAUDE.md`.
 - **Ansage von Symbolen** (Thomas, 8.11.2026, #82, Leitfaden Abschn. 4): Der Querstrich wurde als „−“ angesagt, 4̄ also

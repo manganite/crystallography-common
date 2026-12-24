@@ -92,7 +92,7 @@ node --test tests/*.test.mjs                 # tests/common.test.mjs prüft auch
 import { CrystalClass } from '../lib/kern/index.js';
 ```
 
-Nötig sind common ab v0.26.0 (vorher zuerst common übernehmen) und symcrys ab v0.18.0. Das Manifest hält die Prüfsumme des Pakets fest (`paketSha256`); sie lässt sich mit der im Release auf GitHub vergleichen. Die Verweise auf Source-Maps am Ende der Dateien entfernt das Werkzeug, weil die Maps nicht mitkommen.
+Nötig sind common ab v0.26.0 (vorher zuerst common übernehmen) und symcrys ab v0.18.0. Das Manifest hält die Prüfsumme des Pakets fest (`paketSha256`); sie lässt sich mit der im Release auf GitHub vergleichen.
 
 Die App importiert nur `lib/kern/index.js`: Das Paket lädt das WebAssembly im Browser mit `fetch` und in Node aus der Datei, und bei Importen mit relativem Pfad wählt nichts zwischen beiden (manganite/symcrys#410). Die App ruft symcrys mit seinen englischen Namen auf, ohne Übersetzungsschicht; die Typprüfung (`checkJs`) liest `index.d.ts` und die `.d.ts` in `dist/`. symcrys kennt weder dieses Repository noch die Apps.
 

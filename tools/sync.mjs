@@ -113,13 +113,6 @@ export * from './dist/symcrys.js';
 export const KERN_EINSTIEG_TYPEN = "export * from './dist/symcrys.js';\n";
 
 /**
- * Inhalt einer Datei von symcrys ohne den Verweis auf ihre Source-Map (letzte Zeile `//# sourceMappingURL=…`),
- * weil die Maps nicht mitkommen; sonst meldeten Browser und Editor eine fehlende Datei.
- * @param {string} text
- */
-export const ohneSourceMap = (text) => text.replace(/\n\/\/# sourceMappingURL=[^\n]*\n?$/, '\n');
-
-/**
  * symcrys aus einem Paket `symcrys-X.Y.Z.tgz` (Release auf GitHub, `npm pack`) in eine App übernehmen. Gibt das
  * Manifest zurück.
  * @param {string} quelle
@@ -152,8 +145,7 @@ export function syncKern(quelle, app) {
       for (const p of dateien(join(wurzel, ordner)).filter((f) => endungen.some((e) => f.endsWith(e)))) {
         const z = join(ziel, relative(wurzel, p));
         mkdirSync(dirname(z), { recursive: true });
-        if (p.endsWith('.wasm')) cpSync(p, z);
-        else writeFileSync(z, ohneSourceMap(readFileSync(p, 'utf8')));
+        cpSync(p, z);
       }
     }
     writeFileSync(join(ziel, 'index.js'), KERN_EINSTIEG);
