@@ -48,7 +48,7 @@ Wie die Apps aussehen und sich verhalten sollen, steht im **[Leitfaden](LEITFADE
 | `fragenliste/` | `extract.mjs`, `vorlage.html` | Gemeinsame Fragenliste aller Apps (Artifact in claude.ai): Fragen aus `tools/quiz-quelle.mjs` jeder App, Prüfung der Entwürfe, Rückmeldungen. Wird nicht in die Apps kopiert. |
 | (oberste Ebene) | `kristallographie.code-workspace` | VS-Code-Arbeitsbereich mit allen Repositories der Familie |
 
-Nicht hier: die Berechnungen (Gruppen, Gitter, Formen), die in den Rechenkern [symcrys](https://github.com/manganite/symcrys-ts) gehören (bis zur Umstellung noch in den Apps), und in den Apps alles weitere Fachliche, die Abbildungen, die Grösse der Darstellung in den Tafeln (und eine abweichende Anordnung), Texte der Hilfen, Fragen und Kapitel.
+Nicht hier: die Berechnungen (Gruppen, Gitter, Formen), die in den Rechenkern [symcrys](https://github.com/manganite/symcrys) gehören (bis zur Umstellung noch in den Apps), und in den Apps alles weitere Fachliche, die Abbildungen, die Grösse der Darstellung in den Tafeln (und eine abweichende Anordnung), Texte der Hilfen, Fragen und Kapitel.
 
 ## Einbinden in eine App
 
@@ -74,26 +74,27 @@ Das Werkzeug warnt, wenn der Stand kein Release-Tag ist oder ungespeicherte Änd
 
 ### Rechenkern symcrys
 
-Die Berechnungen (Gruppen, Aufstellungen, Symbole, Eigenschaften, Symmetrieelemente) liegen im eigenen Projekt [symcrys](https://github.com/manganite/symcrys-ts), englisch und in TypeScript (#99). Eine App bindet es wie die gemeinsamen Dateien als **Kopie mit fester Version** ein:
+Die Berechnungen (Gruppen, Aufstellungen, Symbole, Eigenschaften, Symmetrieelemente) liegen im eigenen Projekt [symcrys](https://github.com/manganite/symcrys), englisch und in Rust (#99). Eine App bindet dessen npm-Paket (JavaScript und WebAssembly) wie die gemeinsamen Dateien als **Kopie mit fester Version** ein:
 
-- `lib/kern/` mit den JavaScript-Dateien und Typen (`.js`, `.d.ts`) aus `dist/` eines Release von symcrys und dessen Lizenz (`LICENSE.txt`); wird mit der App veröffentlicht, die `.js` hält der Service Worker offline vor, die `.d.ts` braucht nur die Typprüfung
-- `lib/kern/MANIFEST.json` mit Version, Tag, Herkunft und einer Prüfsumme je Datei
+- `lib/kern/dist/` (`.js`, `.d.ts`) und `lib/kern/pkg/` (`.js`, `.wasm`) aus dem Paket eines Release von symcrys, dazu dessen Lizenz (`LICENSE.txt`)
+- `lib/kern/index.js` und `index.d.ts`, vom Werkzeug geschrieben: der Einstieg für Browser und Node
+- `lib/kern/MANIFEST.json` mit Version, Paket und einer Prüfsumme je Datei
+
+Die App veröffentlicht `lib/kern/` mit; der Service Worker hält die `.js` und die `.wasm` offline vor, die `.d.ts` braucht nur die Typprüfung.
 
 ```bash
 cd stereography
-node tools/common/sync.mjs --kern ../symcrys-0.5.0.tgz   # Paket aus dem Release von symcrys auf GitHub
-# oder aus einem Checkout:  cd ../symcrys && git checkout v0.5.0 && npm ci && npm run build && cd ../stereography
-#                           node tools/common/sync.mjs --kern ../symcrys
+node tools/common/sync.mjs --kern ../symcrys-0.18.1.tgz   # Paket aus dem Release von symcrys auf GitHub
 node --test tests/*.test.mjs                 # tests/common.test.mjs prüft auch diese Kopie
 ```
 
 ```js
-import { operations, symmetryDirections } from '../lib/kern/index.js';
+import { CrystalClass } from '../lib/kern/index.js';
 ```
 
-Massgebend ist das Paket aus dem Release von symcrys auf GitHub; das Manifest hält seine Prüfsumme fest (`paketSha256`), ein Checkout dient zum Ausprobieren. `--kern` kennt `tools/common/sync.mjs` erst ab common v0.24.0; vorher zuerst common übernehmen. Die Verweise auf Source-Maps am Ende der Dateien entfernt das Werkzeug, weil die Maps nicht mitkommen. Seit symcrys v0.5.0 liegt das Paket im Checkout in `packages/ts` (daneben `packages/python`); `--kern ../symcrys` nimmt es von dort ab common v0.25.0; mit v0.24.0 `--kern ../symcrys/packages/ts` angeben (das Paket aus dem Release geht mit beiden).
+Nötig sind common ab v0.26.0 (vorher zuerst common übernehmen) und symcrys ab v0.18.0. Das Manifest hält die Prüfsumme des Pakets fest (`paketSha256`); sie lässt sich mit der im Release auf GitHub vergleichen. Die Verweise auf Source-Maps am Ende der Dateien entfernt das Werkzeug, weil die Maps nicht mitkommen.
 
-Die App ruft symcrys mit seinen englischen Namen auf, ohne Übersetzungsschicht; die Typprüfung (`checkJs`) liest die `.d.ts` neben `index.js`. Das Werkzeug warnt bei einem Checkout, der nicht der Release-Tag ist, ungespeicherte Änderungen hat oder dessen `dist/` aus einer anderen Version gebaut ist. symcrys kennt weder dieses Repository noch die Apps.
+Die App importiert nur `lib/kern/index.js`: Das Paket lädt das WebAssembly im Browser mit `fetch` und in Node aus der Datei, und bei Importen mit relativem Pfad wählt nichts zwischen beiden (manganite/symcrys#410). Die App ruft symcrys mit seinen englischen Namen auf, ohne Übersetzungsschicht; die Typprüfung (`checkJs`) liest `index.d.ts` und die `.d.ts` in `dist/`. symcrys kennt weder dieses Repository noch die Apps.
 
 ### Seiten einer App
 

@@ -43,9 +43,9 @@ Repo-Name, bei den Apps auch Pfad auf GitHub Pages:
 
 - **symcrys und birss-app** liegen im selben Arbeitsordner, sind aber eigene Projekte mit eigenen Regeln
   (englisch; für sie gelten weder diese Datei noch der Leitfaden, sondern `symcrys/CLAUDE.md` bzw. in
-  birss-app `AGENTS.md` und `STATUS.md`; vor Arbeit dort diese lesen). Daneben liegen sie, weil die Apps
-  symcrys wie common als Kopie aus dem Nachbarordner übernehmen werden (#99) und birss-app so mit einer
-  lokalen Fassung von symcrys getestet werden kann (Ablauf in den Repos selbst). Sie gehören nicht in den
+  birss-app `AGENTS.md` und `STATUS.md`; vor Arbeit dort diese lesen). Daneben liegen sie, weil eine
+  Sitzung für die Apps symcrys lesen muss (die Apps übernehmen es aus dem Release-Paket, unten „Rechenkern symcrys
+  übernehmen“) und birss-app so mit einer lokalen Fassung von symcrys getestet werden kann (Ablauf in den Repos selbst). Sie gehören nicht in den
   Workspace der Familie: in einem eigenen VS-Code-Fenster öffnen (`code .` im Ordner), sonst lädt die
   Erweiterung diese Datei.
 - **VS Code:** `crystallography-common/kristallographie.code-workspace` öffnen (alle Repos in einem
@@ -111,30 +111,36 @@ Die Regeln selbst stehen im Leitfaden; hier, warum.
   neuer Schlüssel, geändertes Format neue Version, damit nichts umgedeutet wird (Leitfaden 5.2); ein Bruch des
   Link-Formats zählt als MINOR, weil die Apps sonst bei jedem Umbau eine neue Hauptversion bräuchten; Links zwischen
   den Apps liegen in getrennten Repos und lassen sich nicht im selben PR anpassen.
-- **Gemeinsamer Rechenkern in TypeScript, eigenes Repository** (Thomas, 7.11.2026, #99): Punktgruppen
-  werden heute in stereography und in birss-app unabhängig voneinander erzeugt, die Ebenengruppen in
+- **Gemeinsamer Rechenkern, eigenes Repository** (Thomas, 7.11.2026, #99): Punktgruppen
+  wurden damals in stereography und in birss-app unabhängig voneinander erzeugt, die Ebenengruppen in
   plane-groups; die 3D-App (#9) bräuchte die Gruppen ein weiteres Mal. Thomas hält die Rechenmodule von
   birss-app für die am besten ausgebauten und abgesicherten (Referenztests gegen Birss und ITC); sie sind
   der Ausgangspunkt. Entschieden: Ein Kern enthält alle Berechnungen, die heute in den Apps der Familie und
   in birss-app stecken; die Darstellung bleibt in den Apps. Er ist leicht erweiterbar und so gebaut, dass er
   als eigenständige Bibliothek verbreitet werden kann. Er ist ein eigenes Projekt mit eigenem Repository,
   durchgehend auf Englisch (auch Bezeichner und Kommentare); für ihn gelten weder der Leitfaden noch diese
-  Datei. TypeScript, weil birss-app es schon ist und eine Bibliothek ihre Typen mitliefert. common und die
-  Apps bleiben ohne `.ts` und ohne Build-Schritt; sie binden das nach JavaScript übersetzte Ergebnis ein.
+  Datei. Er war zuerst in TypeScript geschrieben (heute manganite/symcrys-ts) und ist jetzt in Rust
+  (manganite/symcrys, ab v0.18.0 mit npm-Paket; Umstellung der Apps: #171). common und die
+  Apps bleiben ohne `.ts` und ohne Build-Schritt; sie binden das gebaute Paket ein (JavaScript und WebAssembly).
   birss-app baut künftig auf dem Kern auf, bleibt aber ein eigenes Projekt ausserhalb der Familie
   (festgehalten in deren `STATUS.md`). Die Apps stellen ihre Berechnungen schrittweise auf den Kern um; bis eine
   Berechnung dort steht, bleibt sie in der App (Reihenfolge: #74, Punkt 7). Offene Punkte: #99.
-  **Einbindung** (Thomas, 7.11.2026, #99; umgesetzt 18.11.2026): Kopie von `dist/` eines Release nach `lib/kern/`
-  mit Manifest über `sync.mjs --kern`, wie `lib/common/`, damit die Apps ohne Build-Schritt und offline bleiben;
-  Typprüfung über die `.d.ts`; englische Namen ohne Übersetzungsschicht; keine Abhängigkeit von symcrys zu common
-  oder den Apps. Beim Umsetzen: Quelle ist das Paket aus dem Release von symcrys (`symcrys-X.Y.Z.tgz`, ohne Bauen)
-  oder ein gebauter Checkout; kopiert werden `.js` und `.d.ts`, keine Source-Maps (sie verweisen auf `src/`, das
-  nicht mitkommt; ihre Verweise am Dateiende entfernt `sync.mjs`, sonst meldeten Browser und Editor fehlende
-  Dateien), dazu die Lizenz als `LICENSE.txt`, weil die Prüfung der Offline-Liste `.txt` auslässt. Massgebend ist das
-  Paket aus dem Release; das Manifest nennt bei einem Paket keinen Tag, sondern seine Prüfsumme, weil ein Paket aus
-  `main` gleich heisst wie das des Release (Review des PR #160). Umrechnungen zwischen dem kartesischen Rahmen von
-  symcrys und dem einer App (z. B. stereography, hexagonal b ∥ y) gelten als Darstellung und bleiben in der App;
-  die Entscheidung steht in deren `CLAUDE.md`.
+  **Einbindung** (Thomas, 7.11.2026, #99; umgesetzt 18.11.2026, auf Rust umgestellt 24.12.2026, #171): Kopie eines
+  Release nach `lib/kern/` mit Manifest über `sync.mjs --kern`, wie `lib/common/`, damit die Apps ohne Build-Schritt
+  und offline bleiben; Typprüfung über die `.d.ts`; englische Namen ohne Übersetzungsschicht; keine Abhängigkeit von
+  symcrys zu common oder den Apps. Beim Umsetzen: Quelle ist nur das Paket aus dem Release (`symcrys-X.Y.Z.tgz`); der
+  frühere Weg über einen Checkout entfiel, weil er die Rust-Werkzeuge zum Bauen bräuchte. Kopiert werden `dist/`
+  (`.js`, `.d.ts`) und `pkg/` (`.js`, `.wasm`) im selben Aufbau, weil `dist/` auf `../pkg/` verweist; keine Source-Maps
+  (sie verweisen auf Quellen, die nicht mitkommen; ihre Verweise am Dateiende entfernt `sync.mjs`, sonst meldeten
+  Browser und Editor fehlende Dateien); die Lizenz als `LICENSE.txt`, weil die Prüfung der Offline-Liste `.txt`
+  auslässt. Den Einstieg `lib/kern/index.js` schreibt das Werkzeug, weil die `exports` des Pakets bei relativem Import
+  nicht gelten und der Standardeinstieg in Node scheitert (manganite/symcrys#410); er lädt in Node `dist/node.js`,
+  sonst `dist/index.js`. Er hängt an Dateinamen, die symcrys nicht zusagt: Vor einer Übernahme prüft das Werkzeug,
+  ob sie da sind, und die Tests der App laden den Kern. Das Manifest nennt die Prüfsumme des Pakets, weil ein Paket
+  aus `main` gleich heisst wie das des Release (Review des PR #160). Der erste Ladevorgang einer App wächst damit von
+  rund 50–65 KB auf rund 1,3 MB (gzip); Thomas nimmt das an (24.12.2026; kleinerer Bau: manganite/symcrys#411).
+  Umrechnungen zwischen dem kartesischen Rahmen von symcrys und dem einer App (z. B. stereography, hexagonal b ∥ y)
+  gelten als Darstellung und bleiben in der App; die Entscheidung steht in deren `CLAUDE.md`.
 - **Ansage von Symbolen** (Thomas, 8.11.2026, #82, Leitfaden Abschn. 4): Der Querstrich wurde als „−“ angesagt, 4̄ also
   „minus vier“, und 222 oder (110) als Zahl. `role="img"` mit `aria-label` statt eines versteckten Texts (`.sr`), weil
   der Moodle-Export ohne das CSS der Familie auskommt (versteckter Text wäre dort sichtbar) und das Kopieren
@@ -447,11 +453,12 @@ Die Regeln selbst stehen im Leitfaden; hier, warum.
 4. Je App über einen Release-PR veröffentlichen, wenn Thomas das will.
 
 **Rechenkern symcrys übernehmen** (README, „Rechenkern symcrys“): nach einem Release von symcrys (Tag und npm gibt
-Thomas frei) je App ein PR mit `node tools/common/sync.mjs --kern <symcrys-X.Y.Z.tgz | ../symcrys>` und den Tests der
-App; im CHANGELOG der App „**Rechenkern** auf symcrys vX.Y.Z: …“ unter „Geändert“. Neue `.js` in `lib/kern/` kommen
-in die Offline-Liste von `sw.js`, entfallene heraus; `.d.ts`, `MANIFEST.json` und `LICENSE.txt` nicht. Die App braucht
-dafür common ab v0.24.0, für einen Checkout `../symcrys` (symcrys ab v0.5.0) ab v0.25.0. Was der App an symcrys fehlt, wird ein Issue in symcrys, nicht eine Rechnung
-in der App.
+Thomas frei) je App ein PR mit `node tools/common/sync.mjs --kern <symcrys-X.Y.Z.tgz>` und den Tests der App; im
+CHANGELOG der App „**Rechenkern** auf symcrys vX.Y.Z: …“ unter „Geändert“. Neue `.js` und `.wasm` in `lib/kern/`
+kommen in die Offline-Liste von `sw.js`, entfallene heraus; `.d.ts`, `MANIFEST.json` und `LICENSE.txt` nicht. Die App
+braucht dafür common ab v0.26.0. Was der App an symcrys fehlt, wird ein Issue in symcrys, nicht eine Rechnung in der
+App. Ebenso werden Probleme, die bei der Arbeit an den Apps an symcrys auffallen, und Ideen für neue Funktionen dort
+als Issue festgehalten, damit sie in symcrys behoben bzw. umgesetzt werden können (Thomas, 24.12.2026).
 
 Bei einem Umbau ohne sichtbare Änderung (z. B. Umzug auf common, Stereo-App v1.11.0) vorher und nachher
 vergleichen: berechnete Stile inkl. `::before`/`::after` und die Lage aller Elemente in allen Ansichten
