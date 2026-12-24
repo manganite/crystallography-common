@@ -6,6 +6,10 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ## [Unreleased]
 
+### Geändert
+
+- **Regeln nach dem Projektstandard** (#172): `AGENTS.md` ist die Quelle der Regeln (`CLAUDE.md` importiert sie), Abläufe und Literatur stehen in `docs/`, die bisherigen Begründungen in `docs/entscheidungen-bis-2026-12.md`. Review nach Stufen statt für jeden PR durch einen unabhängigen Agenten; PR-Vorlage angepasst, neu ein Formular für Epics. Vorlage für neue Apps mit `AGENTS.md`, `CLAUDE.md` und `GUIDE.md`. Für die Apps: `AGENTS.md` und `GUIDE.md` anlegen; der gemeinsame Code verhält sich gleich.
+
 ## [0.26.0] - 2026-12-24
 
 Der Rechenkern symcrys ist jetzt in Rust: `sync.mjs --kern` übernimmt sein neues Paket (#171); dazu die Regel für die Stelle der Version (#167). Für die Apps: nichts zu tun, bis eine App den neuen Kern übernimmt; die bisherige Kopie in `lib/kern/` bleibt gültig.

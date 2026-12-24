@@ -72,7 +72,7 @@ export const ANTEILE = { 1: { 1: 1 }, 2: { 2: 0.7, 1: 0.3 }, 3: { 3: 0.5, 2: 0.3
 /** Höchstens dieser Anteil eines Quiz stammt aus demselben Generator, solange die gewählte Länge so erreichbar ist (ziehen()). */
 export const GEN_ANTEIL = 0.3;
 /** Höchstens dieser Anteil eines Quiz sind erzeugte Fragen, alle Generatoren zusammen (Vorgabe 25.10.2026). Reichen die
- *  handgeschriebenen Fragen dafür nicht, gilt nur „nie mehr erzeugte als handgeschriebene“ (ziehen(), CLAUDE.md). */
+ *  handgeschriebenen Fragen dafür nicht, gilt nur „nie mehr erzeugte als handgeschriebene“ (ziehen(), LEITFADEN.md Abschn. 7). */
 export const GEN_GESAMT = 0.5;
 
 /**
@@ -190,7 +190,7 @@ export function ziehen(kands, { stufe, kapitel = null, n = 10, progress = null, 
   // auch wenn das Quiz mangels handgeschriebener Fragen kürzer wird: g ≤ (h + g) · GEN_GESAMT, also g ≤ h · GEN_GESAMT / (1 − GEN_GESAMT)
   const hand = pool.filter((k) => !k.gen).length;
   const genGesamt = Math.min(Math.floor(n * GEN_GESAMT), Math.floor((hand * GEN_GESAMT) / (1 - GEN_GESAMT)));
-  // zuerst streng, bezogen auf die tatsächliche Länge (Entscheidung 5.11.2026, CLAUDE.md): abgerundet, ohne Mindestwert
+  // zuerst streng, bezogen auf die tatsächliche Länge (LEITFADEN.md Abschn. 7): abgerundet, ohne Mindestwert
   const genMax = Math.floor(Math.min(n, hand + genGesamt) * GEN_ANTEIL);
   /** @type {Record<string, number>} */
   const genZahl = {};
@@ -232,7 +232,7 @@ export function ziehen(kands, { stufe, kapitel = null, n = 10, progress = null, 
     genSumme -= 1;
   }
   // Reichen die handgeschriebenen Fragen mit den strengen Grenzen nicht für die gewählte Länge, gilt nur noch:
-  // nie mehr erzeugte als handgeschriebene Fragen (Entscheidung 5.11.2026, CLAUDE.md). Aufgefüllt wird gleichmässig
+  // nie mehr erzeugte als handgeschriebene Fragen (LEITFADEN.md Abschn. 7). Aufgefüllt wird gleichmässig
   // über die Generatoren: jeweils aus dem Generator mit den wenigsten Fragen, innerhalb davon nach Vorrang.
   if (!nur && gewaehlt.length < n) {
     // erzeugte Fragen neu verteilen (die strenge Runde hat sie nach Vorrang, nicht gleichmässig gewählt)

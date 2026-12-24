@@ -46,6 +46,8 @@ Wie die Apps aussehen und sich verhalten sollen, steht im **[Leitfaden](LEITFADE
 | | `server.mjs` | kleiner statischer Webserver für Werkzeuge und Tests; direkt gestartet bedient er den Arbeitsordner wie GitHub Pages |
 | `vorlagen/` | | Ausgangspunkt für eine neue App (Seiten, Service Worker, Workflows, Tests) |
 | `fragenliste/` | `extract.mjs`, `vorlage.html` | Gemeinsame Fragenliste aller Apps (Artifact in claude.ai): Fragen aus `tools/quiz-quelle.mjs` jeder App, Prüfung der Entwürfe, Rückmeldungen. Wird nicht in die Apps kopiert. |
+| (oberste Ebene) | `AGENTS.md`, `CLAUDE.md`, `LEITFADEN.md` | Regeln der Familie: immer gültige (mit Verweisen), Import für Claude Code, Leitfaden |
+| `docs/` | | Abläufe (Git und Releases, gemeinsamer Code, Quiz-Freigabe, Cloud-Sitzung), Arbeitsbereich, Literatur, Archiv der Begründungen, Konzept der Familie |
 | (oberste Ebene) | `kristallographie.code-workspace` | VS-Code-Arbeitsbereich mit allen Repositories der Familie |
 
 Nicht hier: die Berechnungen (Gruppen, Gitter, Formen), die in den Rechenkern [symcrys](https://github.com/manganite/symcrys) gehören (bis zur Umstellung noch in den Apps), und in den Apps alles weitere Fachliche, die Abbildungen, die Grösse der Darstellung in den Tafeln (und eine abweichende Anordnung), Texte der Hilfen, Fragen und Kapitel.
