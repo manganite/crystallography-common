@@ -8,6 +8,7 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ### Geändert
 
+- **Rechenkern symcrys in Rust** (#171): `sync.mjs --kern <symcrys-X.Y.Z.tgz>` übernimmt das Paket ab symcrys v0.18.0 nach `lib/kern/`: `dist/`, `pkg/` (mit dem WebAssembly), die Lizenz und einen selbst geschriebenen Einstieg `index.js` für Browser und Node. Der Weg über einen Checkout (`--kern ../symcrys`) und Pakete der früheren TypeScript-Bibliothek entfallen; das Manifest nennt keinen Tag und Commit mehr. `tools/server.mjs` liefert `.wasm` als `application/wasm`. Für die Apps: mit dem Kern auf die neue API umstellen, weiter nur `lib/kern/index.js` importieren (bei plane-groups statt `lib/kern/plane.js`) und die `.js` und die `.wasm` aus `lib/kern/` in die Offline-Liste nehmen; die bisherige Kopie bleibt gültig, bis eine App den neuen Kern übernimmt.
 - **Stelle der Version** (#167, Leitfaden Abschn. 9): die zweite nur für eine neue Funktion oder einen Bruch von Link-Adressen, Speicher oder Lernstand; alles andere, auch ein Umbau ohne neue Funktion, die dritte. Die Vorlage des README verweist im Abschnitt „Versionen und Releases“ darauf, und ihre Tabelle „Aufbau“ nennt das Vorschaubild in `icons/`.
 
 ## [0.25.0] - 2026-11-22
