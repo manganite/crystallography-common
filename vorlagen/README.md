@@ -22,8 +22,8 @@ cd vorlagen/app && python3 -m http.server 8000
 
    | Platzhalter | Wo | Ersetzen durch |
    |---|---|---|
-   | `Muster-App` | Titel in allen Seiten (auch `og:title`, `og:site_name` und `name` im JSON-LD), Manifest, README, CITATION, Werkzeuge | Name der App; im Titel mit den Begriffen, nach denen gesucht wird (Leitfaden Abschn. 9) |
-   | `muster-app` | Adressen in README, CITATION, `tools/skript-pdf.mjs`, `.github/ISSUE_TEMPLATE/config.yml`, im Kopf der vier Seiten (`canonical`, Open Graph, JSON-LD) und in `tests/common.test.mjs` | Name des Repositories |
+   | `Muster-App` | Titel in allen Seiten (auch `og:title`, `og:site_name` und `name` im JSON-LD), Manifest, README, CITATION, Werkzeuge, `AGENTS.md`, `GUIDE.md` | Name der App; im Titel mit den Begriffen, nach denen gesucht wird (Leitfaden Abschn. 9) |
+   | `muster-app` | Adressen in README, `AGENTS.md`, CITATION, `tools/skript-pdf.mjs`, `.github/ISSUE_TEMPLATE/config.yml`, im Kopf der vier Seiten (`canonical`, Open Graph, JSON-LD) und in `tests/common.test.mjs` | Name des Repositories |
    | `muster-quiz` | `js/quiz-kapitel.js`, `tests/common.test.mjs` | Präfix für den Speicher des Quiz (nicht ohne Grund ändern; Leitfaden Abschn. 7, 8) |
    | `muster-` | `sw.js` (Cache), `js/main.js` (`muster-intro`, `alleEinstellungenZuruecksetzen('muster')`) | eigenes Präfix (im Cache nicht ändern, weil `sw.js` alte Caches nach dem Präfix löscht; im Speicher nicht ohne Grund, Leitfaden Abschn. 8) |
    | Icons | `icons/` | eigene Icons (gleicher Stil: Motiv der App auf hellem Grund); `icons/vorschau.png` ist das Bild der Vorschau geteilter Links (`og:image`); in der Vorlage ein Platzhalter, in der App dasselbe wie das Vorschaubild des Repositorys (`docs/social-preview.png`, 1280 × 640 px, ohne Transparenz) |

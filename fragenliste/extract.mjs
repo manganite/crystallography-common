@@ -5,7 +5,7 @@
 //   node fragenliste/extract.mjs [App-Ordner …]      (Standard: ../stereography ../plane-groups)
 //
 // Schreibt fragenliste/fragenliste.html (nicht im Repository). Veröffentlicht wird sie als bestehendes
-// Artifact (Adresse in CLAUDE.md), damit Urteile und Rückmeldungen erhalten bleiben.
+// Artifact (Adresse in docs/quiz-vorschau.md), damit Urteile und Rückmeldungen erhalten bleiben.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';

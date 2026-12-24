@@ -1,0 +1,23 @@
+name: Epic
+description: Grösseres Vorhaben mit Phasen
+labels: [epic]
+body:
+  - type: textarea
+    id: ziel
+    attributes:
+      label: Ziel
+    validations:
+      required: true
+  - type: textarea
+    id: phasen
+    attributes:
+      label: Phasen und Abnahmekriterien
+      value: |
+        ### Phase 1
+        - [ ] Punkt: fertig, wenn …
+    validations:
+      required: true
+  - type: textarea
+    id: nicht
+    attributes:
+      label: Nicht Teil
