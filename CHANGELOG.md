@@ -6,10 +6,15 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-24
+
+Der Rechenkern symcrys ist jetzt in Rust: `sync.mjs --kern` übernimmt sein neues Paket (#171); dazu die Regel für die Stelle der Version (#167). Für die Apps: nichts zu tun, bis eine App den neuen Kern übernimmt; die bisherige Kopie in `lib/kern/` bleibt gültig.
+
 ### Geändert
 
 - **Rechenkern symcrys in Rust** (#171): `sync.mjs --kern <symcrys-X.Y.Z.tgz>` übernimmt das Paket ab symcrys v0.18.0 nach `lib/kern/`: `dist/`, `pkg/` (mit dem WebAssembly), die Lizenz und einen selbst geschriebenen Einstieg `index.js` für Browser und Node. Der Weg über einen Checkout (`--kern ../symcrys`) und Pakete der früheren TypeScript-Bibliothek entfallen; das Manifest nennt keinen Tag und Commit mehr. `tools/server.mjs` liefert `.wasm` als `application/wasm`. Für die Apps: mit dem Kern auf die neue API umstellen, weiter nur `lib/kern/index.js` importieren (bei plane-groups statt `lib/kern/plane.js`) und die `.js` und die `.wasm` aus `lib/kern/` in die Offline-Liste nehmen; die bisherige Kopie bleibt gültig, bis eine App den neuen Kern übernimmt.
 - **Stelle der Version** (#167, Leitfaden Abschn. 9): die zweite nur für eine neue Funktion oder einen Bruch von Link-Adressen, Speicher oder Lernstand; alles andere, auch ein Umbau ohne neue Funktion, die dritte. Die Vorlage des README verweist im Abschnitt „Versionen und Releases“ darauf, und ihre Tabelle „Aufbau“ nennt das Vorschaubild in `icons/`.
+- **Label `idea`** (#169): Die Vorlage „Vorschlag“ setzt `idea` statt `idee`.
 
 ## [0.25.0] - 2026-11-22
 
@@ -415,7 +420,8 @@ Erste Fassung, herausgelöst aus der App „Stereographische Projektion“ (v1.1
 - **Werkzeuge:** `sync.mjs` und `check.mjs` (Kopie mit fester Version in einer App), `moodle.mjs` (Moodle-XML), `skript-pdf.mjs` (Skript als PDF), `server.mjs`.
 - **Vorlagen** für eine neue App, **Leitfaden** für die App-Familie.
 
-[Unreleased]: https://github.com/manganite/crystallography-common/compare/v0.25.0...HEAD
+[Unreleased]: https://github.com/manganite/crystallography-common/compare/v0.26.0...HEAD
+[0.26.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.26.0
 [0.25.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.25.0
 [0.24.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.24.0
 [0.23.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.23.0
