@@ -14,7 +14,7 @@ zusätzlich eine eigene `AGENTS.md`. Aufbau nach dem Projektstandard
 ## Regeln, die immer gelten
 
 - Gespräch und Repository auf Deutsch in Schweizer Schreibung (ss), auch Kommentare, Commits, CHANGELOG und
-  README; bestehende deutsche Bezeichner bleiben.
+  README; auch die Bezeichner im Code sind deutsch.
 - Bei Unklarem nachfragen, nicht raten; Nichtwissen zugeben. Präzise, auf das Wesentliche beschränkt,
   nachprüfbar. Zielführende Vorschläge sind erwünscht.
 - Thomas ist Fachautor und gibt Skript und Quiz fachlich frei.
@@ -25,7 +25,8 @@ zusätzlich eine eigene `AGENTS.md`. Aufbau nach dem Projektstandard
 - Berechnungen, die symcrys kann, macht keine App selbst; was symcrys fehlt, wird ein Issue dort.
 - Jede fachliche Aussage hat eine Quelle. Keine Abbildungen aus Büchern oder Folien. Die Apps sind ohne die
   Vorlesung verständlich.
-- Die Repositories sind öffentlich: nichts Privates.
+- Die Repositories sind öffentlich: nichts Privates. Die Apps geben zur Laufzeit keine Daten an Dritte und laden
+  keine externen Schriften oder Skripte.
 - `symcrys` und `birss-app` sind eigene Projekte mit eigenen Regeln (dort `AGENTS.md`); für sie gelten weder
   diese Datei noch der Leitfaden.
 
@@ -36,12 +37,12 @@ zusätzlich eine eigene `AGENTS.md`. Aufbau nach dem Projektstandard
 | Regeln für Inhalt, Gestaltung, Skript, Quiz, Technik (alle Apps) | `LEITFADEN.md` (common) |
 | Befehle, immer gültige Regeln, Verweise | `AGENTS.md` (common bzw. App) |
 | Verbindliche Regeln einer App | `GUIDE.md` der App |
-| Abläufe, Literatur, Arbeitsbereich | `docs/` von common |
+| Abläufe und ihre Fallstricke, Literatur, Arbeitsbereich | `docs/` von common |
 | Aufbau, Link-Adressen, Werkzeuge, Release-Ablauf | `README.md` |
 | Offene Aufgaben, Ideen, Fragen, Stand laufender Arbeit | Issues des betroffenen Repos; Grösseres als epic-Issue |
 | Reihenfolge der offenen Arbeit über alle Repos | Issue #74 „Fahrplan der App-Familie“ |
 | Gründe für Entscheidungen | das Issue oder der Pull Request |
-| Konzepte (Begründungen, Entwürfe) | `docs/`; nach der Umsetzung mit Statuskopf und nicht mehr nachgeführt |
+| Konzepte (Begründungen, Entwürfe) | `docs/`; nach der Umsetzung mit Statuskopf (was umgesetzt, was überholt, wo es jetzt steht) und nicht mehr nachgeführt |
 | Änderungen je Version | `CHANGELOG.md` |
 
 - Keine TODO-, STATUS- oder BACKLOG-Dateien.

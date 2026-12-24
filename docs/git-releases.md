@@ -6,14 +6,14 @@ Lesen vor einem Pull Request, Merge oder Release. Die Review-Stufen stehen in `A
   abwarten, das Review (nächster Punkt) einholen, Befunde prüfen und beantworten, dann Bericht an Thomas.
   `webkit` ist in der Regel „main schützen“ nicht Pflicht; ein rotes Ergebnis wird trotzdem wie jedes andere
   behandelt.
-- **Playwright in der CI ohne apt** (`npx playwright install` ohne `--with-deps`): Die Bibliotheken bringt das Image
-  Ubuntu 24.04 mit. Beim Wechsel des Images oder der Version von Playwright neu prüfen.
 - **Review** nach den Stufen in `AGENTS.md`, vor dem Bericht an Thomas. Der unabhängige Agent einer gründlichen
   Prüfung bekommt nur Repo, Branch und Zweck des PR, nicht die Begründungen der Sitzung, und prüft den Diff:
   Fehler, Randfälle, Widersprüche zu den Regeln (`AGENTS.md`, `GUIDE.md`, `LEITFADEN.md`), fachliche Aussagen
   gegen Code und Quellen. Stufe, zuletzt geprüfter Commit, Befunde und was daraus wurde stehen im PR
   (Abschnitt „Review“ der PR-Vorlage) und im Bericht. Ein Copilot-Review wird gleich behandelt, aber nicht
   abgewartet.
+- **Playwright in der CI ohne apt** (`npx playwright install` ohne `--with-deps`): Die Bibliotheken bringt das Image
+  Ubuntu 24.04 mit. Beim Wechsel des Images oder der Version von Playwright neu prüfen.
 - **Mergen nur auf ausdrückliches OK von Thomas.**
 - **Einstellungen der Repos** (Regel „main schützen“, CodeQL in der erweiterten Einrichtung, About,
   Vorschaubild): `LEITFADEN.md` Abschn. 9. Den Schutz von `main` als Admin übergehen nur auf Thomas'

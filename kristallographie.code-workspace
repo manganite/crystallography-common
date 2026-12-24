@@ -1,6 +1,6 @@
 {
   // Alle Repositories der Familie in einem VS-Code-Fenster. Die Repositories liegen nebeneinander im
-  // Arbeitsordner (CLAUDE.md, Abschnitt „Arbeitsbereich“). Eine neue App ergänzt hier ihren Ordner.
+  // Arbeitsordner (docs/arbeitsbereich.md). Eine neue App ergänzt hier ihren Ordner.
   "folders": [
     { "path": "." },
     { "path": "../stereography" },

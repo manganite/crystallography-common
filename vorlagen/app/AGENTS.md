@@ -17,6 +17,7 @@ Ordner: `https://github.com/manganite/crystallography-common` daneben klonen.
 - Nie auf `main` committen; Mergen, Releases und Tags nur auf Thomas' OK. Die Live-Seite ändert sich nur durch
   einen Release-Tag.
 - `lib/common/`, `tools/common/` und `lib/kern/` nie von Hand ändern.
+- Das Repository ist öffentlich: nichts Privates; auf Thomas' Computer mit der Noreply-Adresse committen.
 - <Nur bleibende Regeln und Fallstricke, die der Code nicht zeigt.>
 
 ## Bei Bedarf lesen
