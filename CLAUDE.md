@@ -122,7 +122,10 @@ Die Regeln selbst stehen im Leitfaden; hier, warum.
   Datei. Er war zuerst in TypeScript geschrieben (heute manganite/symcrys-ts) und ist jetzt in Rust,
   damit es eine Implementierung für Rust, Python und TypeScript gibt (manganite/symcrys#219; ab v0.18.0 in
   manganite/symcrys; Umstellung der Apps: #171). common und die
-  Apps bleiben ohne `.ts` und ohne Build-Schritt; sie binden das gebaute Paket ein (JavaScript und WebAssembly).
+  Apps bleiben vorerst ohne `.ts` und ohne Build-Schritt; sie binden das gebaute Paket ein (JavaScript und WebAssembly).
+  Der Umbau auf Vite und TypeScript mit symcrys als npm-Abhängigkeit (manganite/symcrys#219, Entscheid 7) folgt
+  später (#174; Thomas, 24.12.2026): So kommt der Rust-Kern bald in die Apps; dafür entfallen beim Umbau die
+  Übernahme mit `sync.mjs --kern` und ihr Einstieg wieder.
   birss-app baut künftig auf dem Kern auf, bleibt aber ein eigenes Projekt ausserhalb der Familie
   (festgehalten in deren `STATUS.md`). Die Apps stellen ihre Berechnungen schrittweise auf den Kern um; bis eine
   Berechnung dort steht, bleibt sie in der App (Reihenfolge: #74, Punkt 7). Offene Punkte: #99.
