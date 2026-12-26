@@ -1,5 +1,6 @@
 // Gehaltene Eingabetaste im Browser (js/seite.js, eingabetasteBegrenzen; Leitfaden Abschn. 5.4): Geht der Fokus während
-// des Haltens weiter, löst die Wiederholung das neue Element nicht aus. Lokal: node --test tests/browser/*.test.mjs.
+// des Haltens weiter, löst die Wiederholung das neue Element nicht aus. Dazu der Fokus im Quiz (js/quiz-seite.js) an der
+// Seite der Vorlage. Lokal: node --test tests/browser/*.test.mjs.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -61,5 +62,33 @@ test('mit Begrenzung wirkt die gehaltene Taste nur, wo sie gedrückt wurde', asy
   await p.keyboard.up('Enter');
   await p.focus('#text'); await halten(3); await p.keyboard.up('Enter');
   assert.equal(await p.locator('#text').inputValue(), '\n\n\n', 'Textfeld: Zeilen wie sonst');
+  await p.close();
+});
+
+test('Quiz: die gehaltene Taste überspringt keine Rückmeldung, der Fokus geht nie verloren', async () => {
+  const p = await b.newPage();
+  // die Vorlage ohne Kopie der gemeinsamen Dateien: lib/common/ kommt aus diesem Repository
+  await p.route('**/vorlagen/app/lib/common/**', (r) => r.fulfill({ path: join(ROOT, new URL(r.request().url()).pathname.replace('/vorlagen/app/lib/common/', '')) }));
+  const fokus = () => p.evaluate(() => document.activeElement?.id || document.activeElement?.className || document.activeElement?.tagName);
+  const zaehler = () => p.locator('#zaehler').innerText();
+  const halten = async () => { for (let i = 0; i < 4; i++) await p.keyboard.down('Enter'); await p.keyboard.up('Enter'); await p.waitForTimeout(50); };
+  await p.goto(`${basis}vorlagen/app/quiz.html?entwurf`);
+  await p.waitForSelector('#los:enabled');
+  await p.focus('#los'); await halten();
+  assert.equal(await fokus(), 'frage', 'gestartet: Fokus auf der Frage');
+  const n = Number((await zaehler()).match(/von (\d+)/)?.[1]);
+  for (let i = 1; i <= n; i++) {
+    assert.match(await zaehler(), new RegExp(`^Frage ${i} `));
+    await p.locator('.antwort').first().focus(); await halten();
+    if (await p.locator('#pruefen').isVisible()) { await p.focus('#pruefen'); await halten(); } // Mehrfachauswahl
+    assert.equal(await p.locator('#rueck').isVisible(), true, `Frage ${i}: Rückmeldung sichtbar`);
+    assert.equal(await fokus(), 'weiter');
+    await halten();
+    assert.equal(await fokus(), i < n ? 'frage' : 'ergebnis', `nach Frage ${i}`);
+  }
+  await p.focus('#neu'); await halten();
+  assert.equal(await fokus(), 'los', 'neues Quiz: Fokus auf dem Startknopf');
+  await halten(); await p.focus('#abbrechen'); await halten();
+  assert.equal(await fokus(), 'los', 'ohne Antwort beendet');
   await p.close();
 });

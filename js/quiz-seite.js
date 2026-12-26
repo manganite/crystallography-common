@@ -193,6 +193,20 @@ export function initQuiz({ bank, generatoren = [], kapitel, speicher, bild, app 
   }
 
   /**
+   * Ein Knopf, der mit seiner Handlung verschwindet, gibt den Fokus weiter (Leitfaden Abschn. 5.4): auf den Anfang
+   * dessen, was jetzt da ist. Nicht auf eine Antwort, sonst würde ein zweites Drücken der Eingabetaste sie geben.
+   * @param {string} id @param {() => void} handlung
+   */
+  function fokusNach(id, handlung) {
+    const a = document.activeElement;
+    handlung();
+    if (!a || a === document.body || a.getClientRects().length) return;
+    const ziel = $(id);
+    if (!ziel.matches('button')) ziel.tabIndex = -1;
+    ziel.focus({ preventScroll: true });
+  }
+
+  /**
    * Abbildung einer Bildangabe (SVG als HTML), gezeichnet von der App.
    * @param {string} angabe @param {string | undefined} alt @param {BildOptionen} [opt]
    */
@@ -379,12 +393,15 @@ export function initQuiz({ bank, generatoren = [], kapitel, speicher, bild, app 
   $('stufen').addEventListener('change', (e) => { wahl.stufe = /** @type {Stufe} */ (Number(/** @type {HTMLInputElement} */ (e.target).value)); zeigeKapitel(); zeigeStand(); });
   $('kapitel').addEventListener('change', aktualisiereStart);
   $('auswahl').addEventListener('change', (e) => { const t = /** @type {HTMLInputElement} */ (e.target); if (t.name === 'anzahl') wahl.n = Number(t.value); });
-  $('auswahl').addEventListener('submit', (e) => { e.preventDefault(); starten(); });
+  $('auswahl').addEventListener('submit', (e) => { e.preventDefault(); fokusNach('frage', () => starten()); });
   $('pruefen').addEventListener('click', auswerten);
-  $('weiter').addEventListener('click', weiter);
-  $('abbrechen').addEventListener('click', () => { if (runde?.antworten.length) zeigeEnde(); else { laufLoeschen(); ansicht('start'); zeigeStand(); } });
-  $('neu').addEventListener('click', () => { ansicht('start'); zeigeStand(); });
-  $('wiederholen').addEventListener('click', () => { if (runde) starten(runde.antworten.filter((x) => !x.ok).map((x) => x.key)); });
+  $('weiter').addEventListener('click', () => fokusNach(runde && runde.i + 1 < runde.fragen.length ? 'frage' : 'ergebnis', weiter));
+  $('abbrechen').addEventListener('click', () => {
+    if (runde?.antworten.length) fokusNach('ergebnis', zeigeEnde);
+    else fokusNach('los', () => { laufLoeschen(); ansicht('start'); zeigeStand(); });
+  });
+  $('neu').addEventListener('click', () => fokusNach('los', () => { ansicht('start'); zeigeStand(); }));
+  $('wiederholen').addEventListener('click', () => fokusNach('frage', () => { if (runde) starten(runde.antworten.filter((x) => !x.ok).map((x) => x.key)); }));
   wiederherstellen();
   $('reset').addEventListener('click', () => {
     if (!confirm('Den gespeicherten Stand für alle Fragen löschen?')) return;
