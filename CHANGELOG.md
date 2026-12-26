@@ -19,7 +19,7 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ### Behoben
 
-- **Quiz:** Hielt man beim Beantworten die Eingabetaste, wurde die Rückmeldung übersprungen (#179). Nach „Weiter“, „Quiz beenden“ und den übrigen Knöpfen, die mit ihrer Handlung verschwinden, geht der Fokus auf die neue Frage, das Ergebnis oder den Startknopf, statt verloren.
+- **Quiz:** Hielt man beim Beantworten die Eingabetaste, wurde die Rückmeldung übersprungen (#179). Nach „Weiter“, „Quiz beenden“ und den übrigen Knöpfen, die mit ihrer Handlung verschwinden, geht der Fokus auf die neue Frage, das Ergebnis oder die Überschrift der Auswahl, statt verloren.
 
 ## [0.26.0] - 2026-12-24
 

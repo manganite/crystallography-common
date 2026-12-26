@@ -194,15 +194,16 @@ export function initQuiz({ bank, generatoren = [], kapitel, speicher, bild, app 
 
   /**
    * Ein Knopf, der mit seiner Handlung verschwindet, gibt den Fokus weiter (Leitfaden Abschn. 5.4): auf den Anfang
-   * dessen, was jetzt da ist. Nicht auf eine Antwort, sonst würde ein zweites Drücken der Eingabetaste sie geben.
+   * dessen, was jetzt da ist, eine Überschrift oder die Frage. Nicht auf einen Knopf, sonst würde ein zweites Drücken der
+   * Eingabetaste gleich antworten oder ein neues Quiz starten.
    * @param {string} id @param {() => void} handlung
    */
   function fokusNach(id, handlung) {
     const a = document.activeElement;
     handlung();
-    if (!a || a === document.body || a.getClientRects().length) return;
+    if (a && a !== document.body && a.getClientRects().length) return;
     const ziel = $(id);
-    if (!ziel.matches('button')) ziel.tabIndex = -1;
+    ziel.tabIndex = -1;
     ziel.focus({ preventScroll: true });
   }
 
@@ -395,12 +396,13 @@ export function initQuiz({ bank, generatoren = [], kapitel, speicher, bild, app 
   $('auswahl').addEventListener('change', (e) => { const t = /** @type {HTMLInputElement} */ (e.target); if (t.name === 'anzahl') wahl.n = Number(t.value); });
   $('auswahl').addEventListener('submit', (e) => { e.preventDefault(); fokusNach('frage', () => starten()); });
   $('pruefen').addEventListener('click', auswerten);
-  $('weiter').addEventListener('click', () => fokusNach(runde && runde.i + 1 < runde.fragen.length ? 'frage' : 'ergebnis', weiter));
+  const naechste = () => fokusNach(runde && runde.i + 1 < runde.fragen.length ? 'frage' : 'ergebnis', weiter);
+  $('weiter').addEventListener('click', naechste);
   $('abbrechen').addEventListener('click', () => {
     if (runde?.antworten.length) fokusNach('ergebnis', zeigeEnde);
-    else fokusNach('los', () => { laufLoeschen(); ansicht('start'); zeigeStand(); });
+    else fokusNach('start-title', () => { laufLoeschen(); ansicht('start'); zeigeStand(); });
   });
-  $('neu').addEventListener('click', () => fokusNach('los', () => { ansicht('start'); zeigeStand(); }));
+  $('neu').addEventListener('click', () => fokusNach('start-title', () => { ansicht('start'); zeigeStand(); }));
   $('wiederholen').addEventListener('click', () => fokusNach('frage', () => { if (runde) starten(runde.antworten.filter((x) => !x.ok).map((x) => x.key)); }));
   wiederherstellen();
   $('reset').addEventListener('click', () => {
@@ -419,7 +421,7 @@ export function initQuiz({ bank, generatoren = [], kapitel, speicher, bild, app 
     if (i < 0) i = 'abcdef'.indexOf(e.key.toLowerCase());
     if (i >= 0 && i < q.antworten.length && !beantwortet && e.key.length === 1) { e.preventDefault(); waehle(i); return; }
     if (e.key === 'Enter' && !ziel.closest('button')) {
-      if (beantwortet) { e.preventDefault(); weiter(); }
+      if (beantwortet) { e.preventDefault(); naechste(); }
       else if (gewaehlt.size && !$('pruefen').hidden) { e.preventDefault(); auswerten(); }
     }
   });

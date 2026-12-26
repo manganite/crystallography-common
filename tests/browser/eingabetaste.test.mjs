@@ -87,8 +87,14 @@ test('Quiz: die gehaltene Taste überspringt keine Rückmeldung, der Fokus geht 
     assert.equal(await fokus(), i < n ? 'frage' : 'ergebnis', `nach Frage ${i}`);
   }
   await p.focus('#neu'); await halten();
-  assert.equal(await fokus(), 'los', 'neues Quiz: Fokus auf dem Startknopf');
-  await halten(); await p.focus('#abbrechen'); await halten();
-  assert.equal(await fokus(), 'los', 'ohne Antwort beendet');
+  assert.equal(await fokus(), 'start-title', 'neues Quiz: Fokus auf der Überschrift');
+  await halten();
+  assert.equal(await p.locator('#start').isVisible(), true, 'nochmals Enter startet kein neues Quiz');
+  await p.focus('#los'); await halten(); await p.focus('#abbrechen'); await halten();
+  assert.equal(await fokus(), 'start-title', 'ohne Antwort beendet');
+  // ohne Fokus: Enter der Seite geht weiter und setzt ihn auf die Frage
+  await p.focus('#los'); await halten(); await p.locator('.antwort').first().click();
+  await p.evaluate(() => /** @type {HTMLElement} */ (document.activeElement).blur()); await halten();
+  assert.equal(await fokus(), n > 1 ? 'frage' : 'ergebnis');
   await p.close();
 });
