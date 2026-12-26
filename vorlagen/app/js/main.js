@@ -115,7 +115,12 @@ function init() {
   const skriptUrl = (/** @type {string} */ anker) => `skript.html#${anker}`;
   /** @param {boolean} an */
   const intro = (an) => { $('intro').hidden = !an; if (!an) einstieg.liste(); };
-  const introZu = () => { intro(false); try { localStorage.setItem(INTRO, '1'); } catch { /* ohne Speicher weiter */ } };
+  const introZu = () => {
+    const mitFokus = $('intro').contains(document.activeElement);
+    intro(false);
+    if (mitFokus) element('#sec-experimente > summary').focus({ preventScroll: true }); // die Karte ist weg, darunter beginnen die Experimente
+    try { localStorage.setItem(INTRO, '1'); } catch { /* ohne Speicher weiter */ }
+  };
   const aktionen = {
     darstellung: () => { abschnitt('sec-view').open = true; },
     experimente: () => { abschnitt('sec-experimente').open = true; abschnitt('sec-experimente').scrollIntoView({ block: 'nearest' }); },
