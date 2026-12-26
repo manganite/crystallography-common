@@ -9,6 +9,7 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 ### Geändert
 
 - **Regeln nach dem Projektstandard** (#172): `AGENTS.md` ist die Quelle der Regeln (`CLAUDE.md` importiert sie), Abläufe und Literatur stehen in `docs/`, die bisherigen Begründungen in `docs/entscheidungen-bis-2026-12.md`. Review nach Stufen statt für jeden PR durch einen unabhängigen Agenten; PR-Vorlage angepasst, neu ein Formular für Epics. Vorlage für neue Apps mit `AGENTS.md`, `CLAUDE.md` und `GUIDE.md`. Für die Apps: `AGENTS.md` und `GUIDE.md` anlegen; der gemeinsame Code verhält sich gleich.
+- **Vorlage:** `tests/release.test.mjs` prüft auch `version` und `date-released` in `CITATION.cff` (stereography#188). In „Stereographische Projektion“ und „Symmetrie in der Ebene“ übernommen.
 
 ## [0.26.0] - 2026-12-24
 

@@ -1,4 +1,4 @@
-// Release-Konsistenz: Version in App, Service Worker und Changelog; Offline-Liste vollständig.
+// Release-Konsistenz: Version in App, Service Worker, Changelog und CITATION.cff; Offline-Liste vollständig.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -11,10 +11,14 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const sw = read('sw.js');
 
-test('Version: semver, gleich in js/version.js, sw.js und CHANGELOG.md', () => {
+test('Version: semver, gleich in js/version.js, sw.js, CHANGELOG.md und CITATION.cff', () => {
   assert.match(VERSION, /^\d+\.\d+\.\d+$/);
   assert.equal(sw.match(/const VERSION = '([^']+)'/)?.[1], VERSION, 'sw.js');
-  assert.match(read('CHANGELOG.md'), new RegExp(`^## \\[${VERSION.replace(/\./g, '\\.')}\\] - \\d{4}-\\d{2}-\\d{2}$`, 'm'), 'CHANGELOG.md');
+  const datum = read('CHANGELOG.md').match(new RegExp(`^## \\[${VERSION.replace(/\./g, '\\.')}\\] - (\\d{4}-\\d{2}-\\d{2})$`, 'm'))?.[1];
+  assert.ok(datum, 'CHANGELOG.md');
+  const zitat = read('CITATION.cff');
+  assert.equal(zitat.match(/^version: (.*)$/m)?.[1], VERSION, 'CITATION.cff: version');
+  assert.equal(zitat.match(/^date-released: (.*)$/m)?.[1], datum, 'CITATION.cff: date-released wie in CHANGELOG.md');
 });
 
 test('Service Worker: Offline-Liste deckt alle Dateien der App ab', () => {
