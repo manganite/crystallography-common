@@ -111,7 +111,7 @@ node tools/common/sync.mjs ../crystallography-common
 node --test tests/*.test.mjs
 ```
 
-Geprüft werden … (was die Tests der App absichern), dazu die Quizfragen, die Release-Konsistenz (Version, Changelog, Offline-Liste), die Kopie der gemeinsamen Dateien und dass App, Skript und README für sich verständlich sind (keine Verweise auf Lehrveranstaltungen). Dieselben Tests laufen bei jedem Pull Request in GitHub Actions, zusammen mit Typprüfung, ESLint und der PDF-Fassung des Skripts.
+Geprüft werden … (was die Tests der App absichern), dazu die Quizfragen, die Release-Konsistenz (Version, Changelog, `CITATION.cff`, Offline-Liste), die Kopie der gemeinsamen Dateien und dass App, Skript und README für sich verständlich sind (keine Verweise auf Lehrveranstaltungen). Dieselben Tests laufen bei jedem Pull Request in GitHub Actions, zusammen mit Typprüfung, ESLint und der PDF-Fassung des Skripts.
 
 Typprüfung und ESLint (die Typen stehen als JSDoc-Kommentare im Code, die Regeln für ESLint in `tools/common/eslint-basis.mjs`; Versionen wie in den Jobs `typen` und `lint` in `.github/workflows/ci.yml`, alle Pakete in einem Befehl, sonst entfernt npm die zuvor installierten):
 
