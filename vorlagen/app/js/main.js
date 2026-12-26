@@ -3,7 +3,7 @@
 
 import { hmHTML } from '../lib/common/js/format.js';
 import { initHelp } from '../lib/common/js/help.js';
-import { offline, alleEinstellungenZuruecksetzen, $, eingabe, knopf, abschnitt, grafik, element, elemente, modusTabs, exportMenue, herunterladen, inZwischenablage } from '../lib/common/js/seite.js';
+import { offline, eingabetasteBegrenzen, alleEinstellungenZuruecksetzen, $, eingabe, knopf, abschnitt, grafik, element, elemente, modusTabs, exportMenue, herunterladen, inZwischenablage } from '../lib/common/js/seite.js';
 import { ablaufKarte } from '../lib/common/js/ablauf.js';
 import { experimentAusAdresse } from '../lib/common/js/hilfe-seite.js';
 import { TIPS, SECTIONS, LABELS, ABLAEUFE, ERSTE_SCHRITTE } from './hilfetexte.js';
@@ -160,4 +160,5 @@ function init() {
 }
 
 init();
+eingabetasteBegrenzen();
 offline({ lokal: true, neuLaden: true });

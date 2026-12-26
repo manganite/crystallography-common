@@ -6,7 +6,7 @@ import {
   STUFEN, kandidaten, zaehlen, ziehen, stellen, pruefen,
   fortschrittAus, leererFortschritt, vermerken, stand,
 } from './quiz-core.js';
-import { $, eingabe, knopf } from './seite.js';
+import { $, eingabe, knopf, eingabetasteBegrenzen } from './seite.js';
 
 /** @import { Frage, Generator, Kapitel, Stufe, GestellteFrage, BildOptionen, Bildantwort, Fortschritt } from './quiz-core.js' */
 /**
@@ -369,6 +369,7 @@ export function initQuiz({ bank, generatoren = [], kapitel, speicher, bild, app 
   }
 
   // ------------------------------------------------------------------ Start
+  eingabetasteBegrenzen(); // sonst überspringt eine gehaltene Taste die Rückmeldung: Nach der Antwort steht der Fokus auf „Weiter“
   zeigeEntwurf();
   $('entwurf-schalter').addEventListener('change', (e) => {
     entwurf = /** @type {HTMLInputElement} */ (e.target).checked;

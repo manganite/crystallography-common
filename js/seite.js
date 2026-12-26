@@ -72,6 +72,23 @@ export function versionEintragen(version) {
   document.querySelectorAll('[data-version]').forEach((el) => { el.textContent = version; });
 }
 
+// ------------------------------------------------------------------ Tastatur
+
+/**
+ * Eine gehaltene Eingabetaste wirkt nur auf das Element, auf dem sie gedrückt wurde (Leitfaden Abschn. 5.4): Geht der
+ * Fokus dabei weiter, etwa von einer Antwort auf „Weiter“ oder von einem Knopf, der sich sperrt, löst die Wiederholung
+ * der Taste das neue Element nicht aus. Einmal je Seite aufrufen; im Quiz tut es initQuiz.
+ */
+export function eingabetasteBegrenzen() {
+  /** @type {EventTarget | null} */
+  let gedrueckt = null;
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (!e.repeat) gedrueckt = e.target;
+    else if (e.target !== gedrueckt) e.preventDefault();
+  }, true);
+}
+
 // ------------------------------------------------------------------ Alle Einstellungen zurücksetzen
 
 /**
