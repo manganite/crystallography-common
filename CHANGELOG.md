@@ -8,18 +8,18 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ## [0.27.0] - 2026-12-27
 
-Eine gehaltene Eingabetaste wirkt nur noch dort, wo sie gedrückt wurde, und im Quiz geht der Fokus nicht mehr verloren (#156, #179); dazu die Regeln nach dem Projektstandard (#172). Für die Apps: `eingabetasteBegrenzen()` einmal in `js/main.js` aufrufen; schliesst man „Erste Schritte“, geht der Fokus auf „Experimente“.
+Eine gehaltene Eingabetaste wirkt nur noch dort, wo sie gedrückt wurde, und im Quiz geht der Fokus nicht mehr verloren (#156, #179); dazu die Regeln nach dem Projektstandard (#172). Für die Apps: `eingabetasteBegrenzen()` einmal in `js/main.js` aufrufen und beim Schliessen von „Erste Schritte“ den Fokus auf „Experimente“ setzen, wie in der Vorlage (in plane-groups schon so).
 
 ### Hinzugefügt
 
-- **Gehaltene Eingabetaste** (Leitfaden 5.4): `eingabetasteBegrenzen()` in `js/seite.js`. Eine gehaltene Eingabetaste wirkt nur auf das Element, auf dem sie gedrückt wurde, nicht auf eines, das den Fokus danach bekommt. Für die Apps: einmal in `js/main.js` aufrufen; im Quiz ruft `initQuiz` sie auf.
+- **Gehaltene Eingabetaste** (Leitfaden 5.4): `eingabetasteBegrenzen()` in `js/seite.js`. Eine gehaltene Eingabetaste wirkt nur auf das Element, auf dem sie gedrückt wurde, nicht auf eines, das den Fokus danach bekommt. Für die Apps: einmal in `js/main.js` aufrufen; im Quiz ruft `initQuiz` sie auf. Ein eigener `keydown`-Handler für die Eingabetaste muss `defaultPrevented` selbst prüfen.
 
 ### Geändert
 
-- **Regeln nach dem Projektstandard** (#172): `AGENTS.md` ist die Quelle der Regeln (`CLAUDE.md` importiert sie), Abläufe und Literatur stehen in `docs/`, die bisherigen Begründungen in `docs/entscheidungen-bis-2026-12.md`. Review nach Stufen statt für jeden PR durch einen unabhängigen Agenten; PR-Vorlage angepasst, neu ein Formular für Epics. Vorlage für neue Apps mit `AGENTS.md`, `CLAUDE.md` und `GUIDE.md`. Für die Apps: `AGENTS.md` und `GUIDE.md` anlegen; der gemeinsame Code verhält sich gleich.
+- **Regeln nach dem Projektstandard** (#172): `AGENTS.md` ist die Quelle der Regeln (`CLAUDE.md` importiert sie), Abläufe und Literatur stehen in `docs/`, die bisherigen Begründungen in `docs/entscheidungen-bis-2026-12.md`. Review nach Stufen statt für jeden PR durch einen unabhängigen Agenten; PR-Vorlage angepasst, neu ein Formular für Epics. Vorlage für neue Apps mit `AGENTS.md`, `CLAUDE.md` und `GUIDE.md`. Der gemeinsame Code ist davon nicht betroffen. In „Stereographische Projektion“ und „Symmetrie in der Ebene“ übernommen.
 - **Vorlage:** `tests/release.test.mjs` prüft auch `version` und `date-released` in `CITATION.cff` (stereography#188). In „Stereographische Projektion“ und „Symmetrie in der Ebene“ übernommen.
 - **Leitfaden 5.4:** Der Fokus geht nie verloren, wenn sich ein Knopf mit seiner eigenen Handlung sperrt oder verschwindet (#156).
-- **Vorlage:** `js/main.js` ruft `eingabetasteBegrenzen()` auf; schliesst man „Erste Schritte“, geht der Fokus auf „Experimente“ darunter.
+- **Vorlage:** `js/main.js` ruft `eingabetasteBegrenzen()` auf; schliesst man „Erste Schritte“, geht der Fokus auf „Experimente“ darunter. Für die Apps: ebenso (`introZu` in `vorlagen/app/js/main.js`).
 
 ### Behoben
 
