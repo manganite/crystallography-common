@@ -1,5 +1,5 @@
 // Kleine Helfer für alle Seiten einer App (App, Skript, Quiz): Elemente der Seite, Versionsnummer eintragen,
-// „Alle Einstellungen zurücksetzen“, Offline-Betrieb, Bildexport (Knopf mit Menü), Moduswahl als Tabs.
+// gehaltene Eingabetaste, „Alle Einstellungen zurücksetzen“, Offline-Betrieb, Bildexport (Knopf mit Menü), Moduswahl als Tabs.
 
 // ------------------------------------------------------------------ Elemente der Seite
 // Die Typprüfung kennt das HTML nicht. Die Helfer prüfen deshalb zur Laufzeit, ob das Element da ist und die
@@ -70,6 +70,24 @@ export function elemente(sel, art = /** @type {{ new (): T }} */ (/** @type {unk
 /** Versionsnummer in alle Elemente mit data-version schreiben. @param {string} version */
 export function versionEintragen(version) {
   document.querySelectorAll('[data-version]').forEach((el) => { el.textContent = version; });
+}
+
+// ------------------------------------------------------------------ Tastatur
+
+/**
+ * Eine gehaltene Eingabetaste wirkt nur auf das Element, auf dem sie gedrückt wurde (Leitfaden Abschn. 5.4): Geht der
+ * Fokus dabei weiter, etwa von einer Antwort auf „Weiter“ oder von einem Knopf, der sich sperrt, löst die Wiederholung
+ * der Taste das neue Element nicht aus. Einmal je Seite aufrufen; im Quiz tut es initQuiz. Verhindert wird, was der
+ * Browser auslöst; ein eigener keydown-Handler für die Eingabetaste muss `defaultPrevented` selbst beachten.
+ */
+export function eingabetasteBegrenzen() {
+  /** @type {EventTarget | null} */
+  let gedrueckt = null;
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (!e.repeat) gedrueckt = e.target;
+    else if (e.target !== gedrueckt) e.preventDefault();
+  }, true);
 }
 
 // ------------------------------------------------------------------ Alle Einstellungen zurücksetzen

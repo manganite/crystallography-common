@@ -3,7 +3,7 @@
 
 import { hmHTML } from '../lib/common/js/format.js';
 import { initHelp } from '../lib/common/js/help.js';
-import { offline, alleEinstellungenZuruecksetzen, $, eingabe, knopf, abschnitt, grafik, element, elemente, modusTabs, exportMenue, herunterladen, inZwischenablage } from '../lib/common/js/seite.js';
+import { offline, eingabetasteBegrenzen, alleEinstellungenZuruecksetzen, $, eingabe, knopf, abschnitt, grafik, element, elemente, modusTabs, exportMenue, herunterladen, inZwischenablage } from '../lib/common/js/seite.js';
 import { ablaufKarte } from '../lib/common/js/ablauf.js';
 import { experimentAusAdresse } from '../lib/common/js/hilfe-seite.js';
 import { TIPS, SECTIONS, LABELS, ABLAEUFE, ERSTE_SCHRITTE } from './hilfetexte.js';
@@ -115,7 +115,12 @@ function init() {
   const skriptUrl = (/** @type {string} */ anker) => `skript.html#${anker}`;
   /** @param {boolean} an */
   const intro = (an) => { $('intro').hidden = !an; if (!an) einstieg.liste(); };
-  const introZu = () => { intro(false); try { localStorage.setItem(INTRO, '1'); } catch { /* ohne Speicher weiter */ } };
+  const introZu = () => {
+    const mitFokus = $('intro').contains(document.activeElement);
+    intro(false);
+    if (mitFokus) element('#sec-experimente > summary').focus({ preventScroll: true }); // die Karte ist weg, darunter beginnen die Experimente
+    try { localStorage.setItem(INTRO, '1'); } catch { /* ohne Speicher weiter */ }
+  };
   const aktionen = {
     darstellung: () => { abschnitt('sec-view').open = true; },
     experimente: () => { abschnitt('sec-experimente').open = true; abschnitt('sec-experimente').scrollIntoView({ block: 'nearest' }); },
@@ -160,4 +165,5 @@ function init() {
 }
 
 init();
+eingabetasteBegrenzen();
 offline({ lokal: true, neuLaden: true });
