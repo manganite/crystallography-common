@@ -6,6 +6,10 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-27
+
+Eine gehaltene Eingabetaste wirkt nur noch dort, wo sie gedrückt wurde, und im Quiz geht der Fokus nicht mehr verloren (#156, #179); dazu die Regeln nach dem Projektstandard (#172). Für die Apps: `eingabetasteBegrenzen()` einmal in `js/main.js` aufrufen; schliesst man „Erste Schritte“, geht der Fokus auf „Experimente“.
+
 ### Hinzugefügt
 
 - **Gehaltene Eingabetaste** (Leitfaden 5.4): `eingabetasteBegrenzen()` in `js/seite.js`. Eine gehaltene Eingabetaste wirkt nur auf das Element, auf dem sie gedrückt wurde, nicht auf eines, das den Fokus danach bekommt. Für die Apps: einmal in `js/main.js` aufrufen; im Quiz ruft `initQuiz` sie auf.
@@ -435,7 +439,8 @@ Erste Fassung, herausgelöst aus der App „Stereographische Projektion“ (v1.1
 - **Werkzeuge:** `sync.mjs` und `check.mjs` (Kopie mit fester Version in einer App), `moodle.mjs` (Moodle-XML), `skript-pdf.mjs` (Skript als PDF), `server.mjs`.
 - **Vorlagen** für eine neue App, **Leitfaden** für die App-Familie.
 
-[Unreleased]: https://github.com/manganite/crystallography-common/compare/v0.26.0...HEAD
+[Unreleased]: https://github.com/manganite/crystallography-common/compare/v0.27.0...HEAD
+[0.27.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.27.0
 [0.26.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.26.0
 [0.25.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.25.0
 [0.24.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.24.0
