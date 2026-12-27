@@ -1,6 +1,6 @@
 // Gehaltene Eingabetaste im Browser (js/seite.js, eingabetasteBegrenzen; Leitfaden Abschn. 5.4): Geht der Fokus während
-// des Haltens weiter, löst die Wiederholung das neue Element nicht aus. Dazu der Fokus im Quiz (js/quiz-seite.js) an der
-// Seite der Vorlage. Lokal: node --test tests/browser/*.test.mjs.
+// des Haltens weiter, löst die Wiederholung das neue Element nicht aus. Dazu der Fokus im Quiz (js/quiz-seite.js) und in
+// „Erste Schritte“ (js/ablauf.js) an den Seiten der Vorlage. Lokal: node --test tests/browser/*.test.mjs.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -65,10 +65,12 @@ test('mit Begrenzung wirkt die gehaltene Taste nur, wo sie gedrückt wurde', asy
   await p.close();
 });
 
+/** Die Vorlage hat keine Kopie der gemeinsamen Dateien: lib/common/ kommt aus diesem Repository. @param {import('playwright').Page} p */
+const gemeinsam = (p) => p.route('**/vorlagen/app/lib/common/**', (r) => r.fulfill({ path: join(ROOT, new URL(r.request().url()).pathname.replace('/vorlagen/app/lib/common/', '')) }));
+
 test('Quiz: die gehaltene Taste überspringt keine Rückmeldung, der Fokus geht nie verloren', async () => {
   const p = await b.newPage();
-  // die Vorlage ohne Kopie der gemeinsamen Dateien: lib/common/ kommt aus diesem Repository
-  await p.route('**/vorlagen/app/lib/common/**', (r) => r.fulfill({ path: join(ROOT, new URL(r.request().url()).pathname.replace('/vorlagen/app/lib/common/', '')) }));
+  await gemeinsam(p);
   const fokus = () => p.evaluate(() => document.activeElement?.id || document.activeElement?.className || document.activeElement?.tagName);
   const zaehler = () => p.locator('#zaehler').innerText();
   const halten = async () => { for (let i = 0; i < 4; i++) await p.keyboard.down('Enter'); await p.keyboard.up('Enter'); await p.waitForTimeout(50); };
@@ -96,5 +98,31 @@ test('Quiz: die gehaltene Taste überspringt keine Rückmeldung, der Fokus geht 
   await p.focus('#los'); await halten(); await p.locator('.antwort').first().click();
   await p.evaluate(() => /** @type {HTMLElement} */ (document.activeElement).blur()); await halten();
   assert.equal(await fokus(), n > 1 ? 'frage' : 'ergebnis');
+  await p.close();
+});
+
+test('Erste Schritte: der Fokus geht nach jeder Handlung weiter (#182)', async () => {
+  const p = await b.newPage();
+  await gemeinsam(p);
+  await p.goto(`${basis}vorlagen/app/index.html`);
+  await p.waitForSelector('#intro [data-tun]');
+  const nav = () => p.evaluate(() => /** @type {HTMLElement | null} */ (document.activeElement)?.dataset.nav);
+  const n = Number((await p.locator('#intro .ablauf-fortschritt').innerText()).match(/von (\d+)/)?.[1]);
+  assert.ok(n > 1);
+  for (let i = 1; i <= n; i++) {
+    await p.focus('#intro [data-tun]');
+    for (let k = 0; k < 4; k++) await p.keyboard.down('Enter');
+    await p.keyboard.up('Enter');
+    assert.match(await p.locator('#intro .ablauf-fortschritt').innerText(), new RegExp(`^Schritt ${i} `), 'die gehaltene Taste überspringt nichts');
+    assert.equal(await nav(), i < n ? 'weiter' : 'fertig', `nach der Handlung in Schritt ${i}`);
+    await p.keyboard.press('Enter');
+  }
+  assert.equal(await p.locator('#intro').isVisible(), false);
+  assert.equal(await p.evaluate(() => document.activeElement?.matches('#sec-experimente > summary')), true, 'fertig: Fokus auf „Experimente“');
+  // mit Beobachtung geht er wie bisher dorthin
+  await p.locator('#experimente [data-ablauf]').first().click();
+  await p.locator('#experimente [data-antwort]').first().click();
+  await p.locator('#experimente [data-tun]').click();
+  assert.equal(await p.evaluate(() => document.activeElement?.className), 'ablauf-beobachtung');
   await p.close();
 });

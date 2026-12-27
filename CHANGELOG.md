@@ -6,6 +6,10 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ## [Unreleased]
 
+### Behoben
+
+- **Erste Schritte:** Nach einem Knopf mit einer Handlung („… wählen“) geht der Fokus auf „Weiter“ oder „Fertig“, statt verloren (#182). Für die Apps: nichts anzupassen.
+
 ## [0.27.0] - 2026-12-27
 
 Eine gehaltene Eingabetaste wirkt nur noch dort, wo sie gedrückt wurde, und im Quiz geht der Fokus nicht mehr verloren (#156, #179); dazu die Regeln nach dem Projektstandard (#172). Für die Apps: `eingabetasteBegrenzen()` einmal in `js/main.js` aufrufen und beim Schliessen von „Erste Schritte“ den Fokus auf „Experimente“ setzen, wie in der Vorlage (in plane-groups schon so).

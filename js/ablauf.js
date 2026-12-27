@@ -514,7 +514,9 @@ export function ablaufKarte(el, ablaeufe, o) {
       else o.aktionen?.[/** @type {string} */ (s.handlung.aktion)]?.();
       if (st !== stand) return; // die App hat den Ablauf beendet (z. B. Wechsel des Modus)
       stand.nachher[i] = o.adresse();
-      stand.gezeigt.add(i); zeichnen('.ablauf-beobachtung'); sagen(ansage(stand)); return;
+      stand.gezeigt.add(i);
+      // ohne Beobachtung (Erste Schritte) auf den Knopf zum nächsten Schritt; sie steht vor den Knöpfen und gilt sonst zuerst
+      zeichnen('.ablauf-beobachtung, [data-nav="weiter"], [data-nav="fertig"]'); sagen(ansage(stand)); return;
     }
     if (b.dataset.vergleich) {
       if (!stand.vorherAktiv) {
