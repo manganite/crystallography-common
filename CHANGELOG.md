@@ -6,9 +6,13 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ## [Unreleased]
 
+## [0.27.1] - 2026-12-27
+
+In „Erste Schritte“ geht der Fokus nicht mehr verloren (#182). Für die Apps: nichts anzupassen.
+
 ### Behoben
 
-- **Erste Schritte:** Nach einem Knopf mit einer Handlung („… wählen“) geht der Fokus auf „Weiter“ oder „Fertig“, statt verloren (#182). Für die Apps: nichts anzupassen.
+- **Erste Schritte:** Nach einem Knopf mit einer Handlung („… wählen“) geht der Fokus auf „Weiter“ oder „Fertig“, statt verloren (#182).
 
 ## [0.27.0] - 2026-12-27
 
@@ -443,7 +447,8 @@ Erste Fassung, herausgelöst aus der App „Stereographische Projektion“ (v1.1
 - **Werkzeuge:** `sync.mjs` und `check.mjs` (Kopie mit fester Version in einer App), `moodle.mjs` (Moodle-XML), `skript-pdf.mjs` (Skript als PDF), `server.mjs`.
 - **Vorlagen** für eine neue App, **Leitfaden** für die App-Familie.
 
-[Unreleased]: https://github.com/manganite/crystallography-common/compare/v0.27.0...HEAD
+[Unreleased]: https://github.com/manganite/crystallography-common/compare/v0.27.1...HEAD
+[0.27.1]: https://github.com/manganite/crystallography-common/releases/tag/v0.27.1
 [0.27.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.27.0
 [0.26.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.26.0
 [0.25.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.25.0
