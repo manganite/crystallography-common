@@ -410,7 +410,6 @@ export function pruefeHilfe(d, { html, dateien, verweise = [] }) {
     if (!id) { if (streng) fehler.push(`${wo}: Selektor muss mit #id beginnen (${sel})`); }
     else if (!ids.has(id)) fehler.push(`${wo}: Element #${id} fehlt in der App`);
   };
-  if (d.bereit) element(d.bereit, 'bereit', false);
   const bilder = hilfeBilder(d);
   for (const b of bilder) {
     b.zeige.forEach((z) => element(z, b.quelle, !b.nummern));

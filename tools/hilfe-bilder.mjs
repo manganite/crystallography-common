@@ -76,11 +76,12 @@ export async function hilfeBilderErzeugen({ root, daten, chrome = process.env.CH
       page.on('pageerror', (e) => konsole.push(e.message));
       try {
         await page.goto(basis + app + b.adresse, { waitUntil: 'load' });
-        await page.evaluate(() => document.fonts.ready);
         if (daten.bereit) {
           await page.waitForSelector(daten.bereit, { state: 'attached', timeout: BEREIT_MS })
             .catch(() => { throw new Error(`App nicht bereit: kein Element ${daten.bereit} unter ${b.adresse}`); });
         }
+        // Schriften erst jetzt: Der Browser lädt sie, wenn gezeichneter Text sie braucht; das Layout stösst das an
+        await page.evaluate(() => { document.body.getBoundingClientRect(); return document.fonts.ready; });
         // 1. Abschnitte aufklappen, Ausschnitt bestimmen und die nötige Höhe des Fensters messen
         const vorbereitet = await page.evaluate(({ zeige, ausschnitt, baustein, nummern, raum }) => {
           /** @type {Element[]} */

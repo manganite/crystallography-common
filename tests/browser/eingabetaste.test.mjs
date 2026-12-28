@@ -6,7 +6,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { chromium, firefox } from 'playwright';
 import { server } from '../../tools/server.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -171,4 +171,28 @@ test('Quiz: „Quiz starten“ ist gesperrt, bis das Skript geladen ist (#187)',
   await p.locator('#los').click();
   assert.equal(await p.locator('#frage').isVisible(), true, 'danach startet das Quiz mit dem ersten Klick');
   await p.close();
+});
+
+test('Quiz: auch nach dem Neuladen in Firefox gesperrt, bis das Skript geladen ist (#187)', async (t) => {
+  // Firefox merkt sich beim Neuladen den Zustand gesperrter Knöpfe, ausser mit autocomplete="off"
+  const f = await firefox.launch().catch((e) => { t.skip(`Firefox startet nicht: ${String(e).split('\n')[0]}`); return null; });
+  if (!f) return;
+  try {
+    const p = await f.newPage();
+    await gemeinsam(p);
+    await p.goto(`${basis}vorlagen/app/quiz.html?entwurf`);
+    await p.waitForSelector('#los:enabled');
+    /** @type {() => void} */
+    let weiter = () => {};
+    const warten = new Promise((/** @type {(wert?: undefined) => void} */ ok) => { weiter = ok; });
+    await p.route('**/vorlagen/app/js/quiz-kapitel.js', async (r) => { await warten; await r.continue(); });
+    // wie der Knopf „Neu laden“ (page.reload von Playwright stellt den Zustand nicht wieder her)
+    await p.evaluate(() => { setTimeout(() => location.reload(), 50); });
+    await p.waitForTimeout(1000);
+    assert.equal(await p.locator('#los').isDisabled(), true);
+    weiter();
+    await p.waitForSelector('#los:enabled');
+  } finally {
+    await f.close();
+  }
 });
