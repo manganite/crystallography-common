@@ -63,4 +63,5 @@ export const HILFE = {
   ohne: ['familie'],
   repo: 'manganite/crystallography-common',
   kapitel: KAPITEL,
+  bereit: '#info *', // die Kenndaten sind erst da, wenn die App gezeichnet hat
 };

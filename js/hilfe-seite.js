@@ -46,11 +46,12 @@ import { UEBERBLICK, KONZEPTE, TECHNIK } from './hilfe-gemeinsam.js';
  * gemeinsamen Text (js/hilfe-gemeinsam.js, nach Kennung) angehängt wird; ohne: gemeinsame Texte, die für die App nicht
  * gelten. repo: GitHub-Repository (`owner/name`) für Rückmeldungen. app: Seite der App (Standard index.html), skript:
  * Seite des Skripts (Standard skript.html), bilder: Ordner der Bilder (Standard hilfe/), kapitel: Kapitel des Skripts wie
- * im Quiz (#107).
+ * im Quiz (#107). bereit: CSS-Selektor eines Elements, das es erst gibt, wenn die App gezeichnet hat (z. B. `#info *`);
+ * das Werkzeug für die Bilder wartet darauf.
  * @typedef {{ modi: HilfeModus[], ersteSchritte: Ablauf[], experimente: Experiment[], zweck?: string,
  *   ueberblick?: HilfeBereich, konzepte?: HilfeText[], bereiche?: HilfeBereich[], anleitungen?: Ablauf[],
  *   fragen?: HilfeFrage[], ergaenzungen?: Record<string, string>, ohne?: string[], repo?: string, app?: string,
- *   skript?: string, bilder?: string, kapitel?: readonly Kapitel[] }} HilfeDaten
+ *   skript?: string, bilder?: string, kapitel?: readonly Kapitel[], bereit?: string }} HilfeDaten
  */
 /**
  * Ein Bild der Hilfeseite: Dateiname (ohne Ordner), Link-Adresse des Zustands, Bedienhandlungen davor (`vorher` des

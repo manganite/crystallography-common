@@ -1,5 +1,6 @@
 // Kleine Helfer für alle Seiten einer App (App, Skript, Quiz): Elemente der Seite, Versionsnummer eintragen,
-// gehaltene Eingabetaste, „Alle Einstellungen zurücksetzen“, Offline-Betrieb, Bildexport (Knopf mit Menü), Moduswahl als Tabs.
+// gehaltene Eingabetaste, „Alle Einstellungen zurücksetzen“, Offline-Betrieb, Bildexport (Knopf mit Menü), Moduswahl als Tabs,
+// Umschalter der Tafeln auf dem Telefon.
 
 // ------------------------------------------------------------------ Elemente der Seite
 // Die Typprüfung kennt das HTML nicht. Die Helfer prüfen deshalb zur Laufzeit, ob das Element da ist und die
@@ -324,4 +325,21 @@ export function modusTabs(liste, inhalt) {
   const gewaehlt = tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0];
   if (gewaehlt) markieren(gewaehlt.id);
   return { markieren };
+}
+
+// ------------------------------------------------------------------ Umschalter der Tafeln
+
+/**
+ * Auf dem Telefon die Tafel a oder b zeigen (Umschalter `.figswitch`, Leitfaden Abschn. 5.1): setzt `data-fig` am <body>
+ * und `aria-pressed` an den Knöpfen aller Umschalter. Jede Tafel hat ihren eigenen Umschalter; mit der alten Tafel
+ * verschwindet der gedrückte Knopf. Lag der Fokus auf ihm, geht er auf den gleichen Knopf der neuen Tafel (Abschn. 5.4),
+ * sonst bleibt er, wo er ist. Die App ruft es im click der Knöpfe auf und dort, wo sie selbst eine Tafel wählt.
+ * @param {string} fig 'a' oder 'b'
+ */
+export function tafelZeigen(fig) {
+  const imUmschalter = !!document.activeElement?.closest('.figswitch');
+  document.body.dataset.fig = fig;
+  const knoepfe = elemente('.figswitch button', HTMLButtonElement);
+  for (const b of knoepfe) b.setAttribute('aria-pressed', String(b.dataset.fig === fig));
+  if (imUmschalter) knoepfe.find((b) => b.dataset.fig === fig && b.getClientRects().length)?.focus({ preventScroll: true });
 }

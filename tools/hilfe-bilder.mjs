@@ -5,13 +5,15 @@
 //   node tools/common/hilfe-bilder.mjs            (im Ordner der App)
 //
 // Liest die Daten der Hilfeseite aus js/hilfe-daten.js der App (Export HILFE, Typ HilfeDaten aus
-// lib/common/js/hilfe-seite.js), öffnet die App je Bild mit seiner Adresse (`hilfeBilder`), klappt geschlossene
+// lib/common/js/hilfe-seite.js), öffnet die App je Bild mit seiner Adresse (`hilfeBilder`), wartet,
+// bis sie gezeichnet hat (`bereit` in den Daten: Element, das es erst dann gibt), klappt geschlossene
 // Abschnitte um die Elemente auf (die Überschrift eines Abschnitts lässt ihn zu), führt `vorher` des Schritts aus
 // (Klicks, Ziehen), markiert sie und schneidet den
 // Ausschnitt aus: `ausschnitt` des Bereichs, sonst der Baustein um die Elemente (Karte, Tafel oder Kopfzeile), mit Rand.
 // Ist der Ausschnitt höher als das Fenster oder hat er einen eigenen Scrollbereich (Seitenleiste), wird das Fenster so
-// hoch, dass er ganz hineinpasst. Ausgabe unter <bilder> (Standard hilfe/); Bilder, die nicht mehr gebraucht werden oder
-// nicht entstehen, löscht das Werkzeug. Breite 1280 px, deviceScaleFactor 2, Service Worker gesperrt.
+// hoch, dass er ganz hineinpasst. Ausgabe unter <bilder> (Standard hilfe/); Bilder, die nicht mehr gebraucht werden,
+// löscht das Werkzeug. Entsteht ein Bild nicht, bleibt das bisherige stehen, und das Werkzeug meldet den Fehler
+// (Exitcode 1). Breite 1280 px, deviceScaleFactor 2, Service Worker gesperrt.
 // Fehlt links neben einem grossen nummerierten Baustein der Platz für seine Nummer (Übersichtsbild: Bausteine am Rand
 // und dicht nebeneinander), bekommt die Seite nur für dieses Bild links Rand und grössere Abstände zwischen den Tafeln
 // (RAUM), damit die Nummern links daneben stehen statt auf der Rahmenlinie (Thomas, 15.11.2026, #114).
@@ -43,6 +45,8 @@ const MARKE = '#bc3f0c';
 const RAUM = 30;
 /** Fenster: Breite und Höhe, die das Fenster höchstens bekommt (für hohe Ausschnitte). */
 const BREITE = 1280, HOEHE = 900, HOEHE_MAX = 4000;
+/** So lange darf die App höchstens brauchen, bis das Element `bereit` da ist (Millisekunden). */
+const BEREIT_MS = 15000;
 
 /**
  * Bilder erzeugen. root: Ordner der App; daten: Daten der Hilfeseite; chrome: Pfad zu einem anderen Chromium.
@@ -72,7 +76,12 @@ export async function hilfeBilderErzeugen({ root, daten, chrome = process.env.CH
       page.on('pageerror', (e) => konsole.push(e.message));
       try {
         await page.goto(basis + app + b.adresse, { waitUntil: 'load' });
-        await page.evaluate(() => document.fonts.ready);
+        if (daten.bereit) {
+          await page.waitForSelector(daten.bereit, { state: 'attached', timeout: BEREIT_MS })
+            .catch(() => { throw new Error(`App nicht bereit: kein Element ${daten.bereit} unter ${b.adresse}`); });
+        }
+        // Schriften erst jetzt: Der Browser lädt sie, wenn gezeichneter Text sie braucht; das Layout stösst das an
+        await page.evaluate(() => { document.body.getBoundingClientRect(); return document.fonts.ready; });
         // 1. Abschnitte aufklappen, Ausschnitt bestimmen und die nötige Höhe des Fensters messen
         const vorbereitet = await page.evaluate(({ zeige, ausschnitt, baustein, nummern, raum }) => {
           /** @type {Element[]} */
@@ -213,9 +222,9 @@ export async function hilfeBilderErzeugen({ root, daten, chrome = process.env.CH
         dateien.push(b.datei);
         if (konsole.length) fehler.push(`${b.quelle}: Fehler der Seite: ${konsole.join('; ')}`);
       } catch (e) {
-        // ein altes Bild nicht stehen lassen: pruefeHilfe() meldet das fehlende, ein veraltetes bliebe unbemerkt
-        rmSync(join(ordner, b.datei), { force: true });
-        fehler.push(`${b.quelle}: ${e instanceof Error ? e.message : String(e)}`);
+        // das bisherige Bild bleibt stehen; ob es noch stimmt, ist offen, deshalb nennt die Meldung es
+        const alt = existsSync(join(ordner, b.datei)) ? ` (bisheriges Bild ${b.datei} nicht erneuert)` : '';
+        fehler.push(`${b.quelle}: ${e instanceof Error ? e.message : String(e)}${konsole.length ? `; Fehler der Seite: ${konsole.join('; ')}` : ''}${alt}`);
       } finally {
         await ctx.close();
       }

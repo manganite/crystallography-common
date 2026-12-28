@@ -6,6 +6,17 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- **Umschalter der Tafeln** (Leitfaden 5.4): `tafelZeigen(fig)` in `js/seite.js` zeigt auf dem Telefon Tafel a oder b und nimmt den Fokus mit. Für die Apps: statt des eigenen Codes in `js/main.js` aufrufen, wie in der Vorlage.
+- **Hilfeseite:** Angabe `bereit` in den Daten (`js/hilfe-daten.js`), ein Element, das es erst gibt, wenn die App gezeichnet hat; `tools/hilfe-bilder.mjs` wartet darauf. Für die Apps: `bereit: '#info *'` ergänzen, wie in der Vorlage.
+
+### Behoben
+
+- **Telefon:** Wechselte man mit der Tastatur die Tafel, ging der Fokus verloren; jetzt geht er auf den Umschalter der neuen Tafel (#185).
+- **Quiz:** „Quiz starten“ ist gesperrt, bis das Skript geladen ist; ein früher Klick lud bisher nur die Seite neu (#187). Für die Apps: `disabled autocomplete="off"` am Knopf `los` in `quiz.html`, wie in der Vorlage (ohne `autocomplete="off"` ist er in Firefox nach dem Neuladen wieder frei).
+- **`tools/hilfe-bilder.mjs`** löscht ein vorhandenes Bild nicht mehr, wenn das neue nicht entsteht, sondern meldet es; es wartet auf die App (`bereit`), statt Bilder vor dem ersten Zeichnen zu verlangen (#188).
+
 ## [0.27.1] - 2026-12-27
 
 In „Erste Schritte“ geht der Fokus nicht mehr verloren (#182). Für die Apps: nichts anzupassen.

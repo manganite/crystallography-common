@@ -3,7 +3,7 @@
 
 import { hmHTML } from '../lib/common/js/format.js';
 import { initHelp } from '../lib/common/js/help.js';
-import { offline, eingabetasteBegrenzen, alleEinstellungenZuruecksetzen, $, eingabe, knopf, abschnitt, grafik, element, elemente, modusTabs, exportMenue, herunterladen, inZwischenablage } from '../lib/common/js/seite.js';
+import { offline, eingabetasteBegrenzen, alleEinstellungenZuruecksetzen, $, eingabe, knopf, abschnitt, grafik, element, elemente, modusTabs, tafelZeigen, exportMenue, herunterladen, inZwischenablage } from '../lib/common/js/seite.js';
 import { ablaufKarte } from '../lib/common/js/ablauf.js';
 import { experimentAusAdresse } from '../lib/common/js/hilfe-seite.js';
 import { TIPS, SECTIONS, LABELS, ABLAEUFE, ERSTE_SCHRITTE } from './hilfetexte.js';
@@ -94,11 +94,7 @@ function init() {
   const modi = modusTabs(element('.tabs'), $('inhalt'));
   for (const t of ['tab-a', 'tab-b']) $(t).addEventListener('click', () => modi.markieren(t));
   // Telefon: eine Tafel oben, Umschalter
-  const figKnoepfe = elemente('.figswitch button', HTMLButtonElement);
-  figKnoepfe.forEach((b) => b.addEventListener('click', () => {
-    document.body.dataset.fig = b.dataset.fig;
-    figKnoepfe.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fig === b.dataset.fig)));
-  }));
+  elemente('.figswitch button').forEach((b) => b.addEventListener('click', () => tafelZeigen(b.dataset.fig ?? 'a')));
   // Erste Schritte (kurz, zur Bedienung) und Experimente (eigener Abschnitt) mit derselben Mechanik (ablauf.js).
   // Erste Schritte beim ersten Besuch, nicht bei Aufruf über einen Link; wegklickbar, wieder nach „Alle Einstellungen
   // zurücksetzen“. „?“ führt zur Hilfeseite (hilfe.html). Handlungen setzen den Zustand über die Adresse.
