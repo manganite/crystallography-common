@@ -6,6 +6,10 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-28
+
+Drei Korrekturen: Beim Umschalten der Tafeln auf dem Telefon bleibt der Fokus erhalten (#185), „Quiz starten“ wirkt erst, wenn das Skript geladen ist (#187), und das Werkzeug für die Hilfebilder löscht keine Bilder mehr, die es nicht erneuern konnte (#188). Für die Apps: `tafelZeigen`, `disabled` am Knopf `los` und `bereit`, wie unten.
+
 ### Hinzugefügt
 
 - **Umschalter der Tafeln** (Leitfaden 5.4): `tafelZeigen(fig)` in `js/seite.js` zeigt auf dem Telefon Tafel a oder b und nimmt den Fokus mit. Für die Apps: statt des eigenen Codes in `js/main.js` aufrufen, wie in der Vorlage.
@@ -458,7 +462,8 @@ Erste Fassung, herausgelöst aus der App „Stereographische Projektion“ (v1.1
 - **Werkzeuge:** `sync.mjs` und `check.mjs` (Kopie mit fester Version in einer App), `moodle.mjs` (Moodle-XML), `skript-pdf.mjs` (Skript als PDF), `server.mjs`.
 - **Vorlagen** für eine neue App, **Leitfaden** für die App-Familie.
 
-[Unreleased]: https://github.com/manganite/crystallography-common/compare/v0.27.1...HEAD
+[Unreleased]: https://github.com/manganite/crystallography-common/compare/v0.28.0...HEAD
+[0.28.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.28.0
 [0.27.1]: https://github.com/manganite/crystallography-common/releases/tag/v0.27.1
 [0.27.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.27.0
 [0.26.0]: https://github.com/manganite/crystallography-common/releases/tag/v0.26.0
