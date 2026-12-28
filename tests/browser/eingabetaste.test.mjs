@@ -1,6 +1,7 @@
 // Gehaltene Eingabetaste im Browser (js/seite.js, eingabetasteBegrenzen; Leitfaden Abschn. 5.4): Geht der Fokus während
 // des Haltens weiter, löst die Wiederholung das neue Element nicht aus. Dazu der Fokus im Quiz (js/quiz-seite.js) und in
-// „Erste Schritte“ (js/ablauf.js) an den Seiten der Vorlage. Lokal: node --test tests/browser/*.test.mjs.
+// „Erste Schritte“ (js/ablauf.js), beim Umschalter der Tafeln und „Quiz starten“ vor dem Laden des Skripts, alles an den
+// Seiten der Vorlage. Lokal: node --test tests/browser/*.test.mjs.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -124,5 +125,50 @@ test('Erste Schritte: der Fokus geht nach jeder Handlung weiter (#182)', async (
   await p.locator('#experimente [data-antwort]').first().click();
   await p.locator('#experimente [data-tun]').click();
   assert.equal(await p.evaluate(() => document.activeElement?.className), 'ablauf-beobachtung');
+  await p.close();
+});
+
+test('Umschalter der Tafeln: der Fokus geht auf den Knopf der neuen Tafel (#185)', async () => {
+  const p = await b.newPage({ viewport: { width: 390, height: 800 } });
+  await gemeinsam(p);
+  await p.goto(`${basis}vorlagen/app/index.html#g=p2`);
+  await p.waitForSelector('#info *', { state: 'attached' });
+  const stand = () => p.evaluate(() => {
+    const a = /** @type {HTMLElement} */ (document.activeElement);
+    return { tafel: document.body.dataset.fig, fokus: a.closest('.figswitch') ? a.dataset.fig : a.id || a.tagName, sichtbar: a.getClientRects().length > 0, gedrueckt: a.getAttribute('aria-pressed') };
+  });
+  for (const [von, nach] of [['a', 'b'], ['b', 'a']]) {
+    for (const taste of ['Enter', 'Space']) {
+      await p.evaluate((f) => { document.querySelectorAll('.figswitch button').forEach((k) => { if (k instanceof HTMLElement && k.dataset.fig === f) k.click(); }); }, von);
+      await p.locator(`.figswitch button[data-fig="${nach}"]:visible`).focus();
+      await p.keyboard.press(taste);
+      assert.deepEqual(await stand(), { tafel: nach, fokus: nach, sichtbar: true, gedrueckt: 'true' }, `${von} nach ${nach} mit ${taste}`);
+    }
+  }
+  // Wählt die App die Tafel selbst, bleibt der Fokus, wo er ist
+  await p.focus('#help-open');
+  await p.evaluate(async (u) => { (await import(u)).tafelZeigen('b'); }, `${basis}vorlagen/app/lib/common/js/seite.js`);
+  assert.deepEqual(await stand(), { tafel: 'b', fokus: 'help-open', sichtbar: true, gedrueckt: null });
+  await p.close();
+});
+
+test('Quiz: „Quiz starten“ ist gesperrt, bis das Skript geladen ist (#187)', async () => {
+  const p = await b.newPage();
+  await gemeinsam(p);
+  /** @type {() => void} */
+  let weiter = () => {};
+  const warten = new Promise((/** @type {(wert?: undefined) => void} */ ok) => { weiter = ok; });
+  await p.route('**/vorlagen/app/js/quiz-kapitel.js', async (r) => { await warten; await r.continue(); });
+  await p.goto(`${basis}vorlagen/app/quiz.html?entwurf`, { waitUntil: 'commit' });
+  await p.waitForSelector('#los');
+  await p.locator('#los').click({ force: true });
+  await p.locator('input[name="anzahl"]').first().press('Enter'); // Eingabetaste im Formular schickt es auch nicht ab
+  await p.waitForTimeout(200);
+  assert.equal(new URL(p.url()).search, '?entwurf', 'das Formular wird nicht abgeschickt');
+  assert.equal(await p.locator('#los').isDisabled(), true);
+  weiter();
+  await p.waitForSelector('#los:enabled');
+  await p.locator('#los').click();
+  assert.equal(await p.locator('#frage').isVisible(), true, 'danach startet das Quiz mit dem ersten Klick');
   await p.close();
 });
